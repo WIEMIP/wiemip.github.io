@@ -67,7 +67,7 @@ OVERSHOOT_REQUIRED = [("l", "<gcm>"), ("hl", "<gcm>"), ("hl_ctap", "<gcm>"), ("m
 FACTORIAL_REQUIRED = ONE_PCT_CONSTANT + [("cou", g) for g in ("ukesm", "ipsl", "gfdl")]
 # Overshoot scenarios in protocol reading order (history + controls, then low -> high),
 # which ones the protocol requires, and which carry no GCM pattern (CRUJRA-driven).
-SCENARIO_ORDER = ["hist", "ctrl", "vl", "vl_ctap", "l", "m", "ml", "ml_ctap", "hl", "hl_ctap"]
+SCENARIO_ORDER = ["hist", "ctrl", "vl", "vl_ctap", "l", "m", "ml", "ml_ctap", "hl", "hl_ctap", "vl_1p5_ctap", "vl_cf_polmip"]
 SCENARIOS_REQUIRED = {"hist", "l", "hl", "hl_ctap", "m"}
 SCENARIOS_PATTERNLESS = {"hist", "ctrl"}
 # The registry spells the overshoot control two ways (LPJ-EOSIM uploaded `hist_ctrl`,
