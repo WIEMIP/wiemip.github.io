@@ -429,7 +429,7 @@
 </span><span id="JSBACH-105"><a href="#JSBACH-105"><span class="linenos">105</span></a>    <span class="n">LAYERED_VARIABLES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;soilT&quot;</span><span class="p">,</span> <span class="s2">&quot;mrsoLayer&quot;</span><span class="p">}</span>
 </span><span id="JSBACH-106"><a href="#JSBACH-106"><span class="linenos">106</span></a>    <span class="c1"># wetfrac as monthly (permafrost/wetland pair only)</span>
 </span><span id="JSBACH-107"><a href="#JSBACH-107"><span class="linenos">107</span></a>    <span class="n">MONTHLY</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;wetfrac&quot;</span><span class="p">}</span>
-</span><span id="JSBACH-108"><a href="#JSBACH-108"><span class="linenos">108</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">}</span>
+</span><span id="JSBACH-108"><a href="#JSBACH-108"><span class="linenos">108</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">,</span> <span class="s2">&quot;wetfrac&quot;</span><span class="p">}</span>
 </span><span id="JSBACH-109"><a href="#JSBACH-109"><span class="linenos">109</span></a>    <span class="c1"># per m2 of PFT (README, &quot;PFT flux vs. PFT stock&quot;): multiply by landCoverFrac before</span>
 </span><span id="JSBACH-110"><a href="#JSBACH-110"><span class="linenos">110</span></a>    <span class="c1"># summing. The per-PFT stocks (cVegpft, cSoilpft, cLitterpft, nVegpft, nLitterpft)</span>
 </span><span id="JSBACH-111"><a href="#JSBACH-111"><span class="linenos">111</span></a>    <span class="c1"># are not listed: they are gridcell contributions already. The flux sums land ~4%</span>
@@ -667,7 +667,7 @@ variable) by name, and a combination that wasn't uploaded simply fails when
                             <div id="JSBACH.FRACTION_TO_PERCENT" class="classattr">
                                 <div class="attr variable">
             <span class="name">FRACTION_TO_PERCENT</span>        =
-<span class="default_value">{&#39;burntArea&#39;}</span>
+<span class="default_value">{&#39;burntArea&#39;, &#39;wetfrac&#39;}</span>
 
         
     </div>
@@ -948,7 +948,8 @@ not here. Returns an unweighted DataArray.</p>
                                 <h5>Inherited Members</h5>
                                 <dl>
                                     <div><dt><a href="core.html#WIEAdapter">wiemip_registry.core.WIEAdapter</a></dt>
-                                <dd id="JSBACH.SPECIES_TO_CARBON" class="variable"><a href="core.html#WIEAdapter.SPECIES_TO_CARBON">SPECIES_TO_CARBON</a></dd>
+                                <dd id="JSBACH.LAND_COVER_FRACTION_UNITS" class="variable"><a href="core.html#WIEAdapter.LAND_COVER_FRACTION_UNITS">LAND_COVER_FRACTION_UNITS</a></dd>
+                <dd id="JSBACH.SPECIES_TO_CARBON" class="variable"><a href="core.html#WIEAdapter.SPECIES_TO_CARBON">SPECIES_TO_CARBON</a></dd>
                 <dd id="JSBACH.disk_simulation" class="function"><a href="core.html#WIEAdapter.disk_simulation">disk_simulation</a></dd>
                 <dd id="JSBACH.factorials" class="variable"><a href="core.html#WIEAdapter.factorials">factorials</a></dd>
                 <dd id="JSBACH.provisional_data" class="variable"><a href="core.html#WIEAdapter.provisional_data">provisional_data</a></dd>
