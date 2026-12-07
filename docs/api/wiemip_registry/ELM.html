@@ -142,7 +142,7 @@
 </span><span id="ELM-65"><a href="#ELM-65"><span class="linenos"> 65</span></a>        <span class="s2">&quot;nOrgSoilLayer&quot;</span><span class="p">,</span>
 </span><span id="ELM-66"><a href="#ELM-66"><span class="linenos"> 66</span></a>        <span class="s2">&quot;nInorgSoilLayer&quot;</span><span class="p">,</span>
 </span><span id="ELM-67"><a href="#ELM-67"><span class="linenos"> 67</span></a>    <span class="p">}</span>
-</span><span id="ELM-68"><a href="#ELM-68"><span class="linenos"> 68</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">}</span>
+</span><span id="ELM-68"><a href="#ELM-68"><span class="linenos"> 68</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">,</span> <span class="s2">&quot;sftlf&quot;</span><span class="p">}</span>
 </span><span id="ELM-69"><a href="#ELM-69"><span class="linenos"> 69</span></a>
 </span><span id="ELM-70"><a href="#ELM-70"><span class="linenos"> 70</span></a>    <span class="n">wiemip_to_elm_variable_mapping</span> <span class="o">=</span> <span class="p">{</span>
 </span><span id="ELM-71"><a href="#ELM-71"><span class="linenos"> 71</span></a>        <span class="s2">&quot;sftlf&quot;</span><span class="p">:</span> <span class="s2">&quot;landfrac&quot;</span><span class="p">,</span>
@@ -154,10 +154,10 @@
 </span><span id="ELM-77"><a href="#ELM-77"><span class="linenos"> 77</span></a>    <span class="n">ELM_ANNUAL</span> <span class="o">=</span> <span class="p">(</span><span class="n">ANNUAL</span> <span class="o">|</span> <span class="p">{</span><span class="s2">&quot;cOther&quot;</span><span class="p">})</span> <span class="o">-</span> <span class="p">{</span><span class="s2">&quot;wetfrac&quot;</span><span class="p">}</span>
 </span><span id="ELM-78"><a href="#ELM-78"><span class="linenos"> 78</span></a>
 </span><span id="ELM-79"><a href="#ELM-79"><span class="linenos"> 79</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">land_carbon_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="ELM-80"><a href="#ELM-80"><span class="linenos"> 80</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="ELM-81"><a href="#ELM-81"><span class="linenos"> 81</span></a><span class="sd">        Unconfirmed. Assuming cLitter, cVeg, and cSoil.</span>
-</span><span id="ELM-82"><a href="#ELM-82"><span class="linenos"> 82</span></a><span class="sd">        &quot;&quot;&quot;</span>
-</span><span id="ELM-83"><a href="#ELM-83"><span class="linenos"> 83</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">]</span>
+</span><span id="ELM-80"><a href="#ELM-80"><span class="linenos"> 80</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;cCwd is a separate pool (234 Pg in 1850) that cLitter and cSoil leave out.</span>
+</span><span id="ELM-81"><a href="#ELM-81"><span class="linenos"> 81</span></a><span class="sd">        Without it the 1pctCO2 bgc stock change falls 25% short of cumulative nbp;</span>
+</span><span id="ELM-82"><a href="#ELM-82"><span class="linenos"> 82</span></a><span class="sd">        with it, 7.6% short. Tom, 2026-12-07.&quot;&quot;&quot;</span>
+</span><span id="ELM-83"><a href="#ELM-83"><span class="linenos"> 83</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">,</span> <span class="s2">&quot;cCwd&quot;</span><span class="p">]</span>
 </span><span id="ELM-84"><a href="#ELM-84"><span class="linenos"> 84</span></a>
 </span><span id="ELM-85"><a href="#ELM-85"><span class="linenos"> 85</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_get_variable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wiemip_variable</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 </span><span id="ELM-86"><a href="#ELM-86"><span class="linenos"> 86</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">wiemip_to_elm_variable_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">wiemip_variable</span><span class="p">,</span> <span class="n">wiemip_variable</span><span class="p">)</span>
@@ -276,7 +276,7 @@ variable) by name, and a combination that wasn't uploaded simply fails when
                             <div id="ELM.FRACTION_TO_PERCENT" class="classattr">
                                 <div class="attr variable">
             <span class="name">FRACTION_TO_PERCENT</span>        =
-<span class="default_value">{&#39;burntArea&#39;}</span>
+<span class="default_value">{&#39;sftlf&#39;, &#39;burntArea&#39;}</span>
 
         
     </div>
@@ -334,14 +334,16 @@ variable) by name, and a combination that wasn't uploaded simply fails when
     </div>
     <a class="headerlink" href="#ELM.land_carbon_variables"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="ELM.land_carbon_variables-79"><a href="#ELM.land_carbon_variables-79"><span class="linenos">79</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">land_carbon_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="ELM.land_carbon_variables-80"><a href="#ELM.land_carbon_variables-80"><span class="linenos">80</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="ELM.land_carbon_variables-81"><a href="#ELM.land_carbon_variables-81"><span class="linenos">81</span></a><span class="sd">        Unconfirmed. Assuming cLitter, cVeg, and cSoil.</span>
-</span><span id="ELM.land_carbon_variables-82"><a href="#ELM.land_carbon_variables-82"><span class="linenos">82</span></a><span class="sd">        &quot;&quot;&quot;</span>
-</span><span id="ELM.land_carbon_variables-83"><a href="#ELM.land_carbon_variables-83"><span class="linenos">83</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">]</span>
+</span><span id="ELM.land_carbon_variables-80"><a href="#ELM.land_carbon_variables-80"><span class="linenos">80</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;cCwd is a separate pool (234 Pg in 1850) that cLitter and cSoil leave out.</span>
+</span><span id="ELM.land_carbon_variables-81"><a href="#ELM.land_carbon_variables-81"><span class="linenos">81</span></a><span class="sd">        Without it the 1pctCO2 bgc stock change falls 25% short of cumulative nbp;</span>
+</span><span id="ELM.land_carbon_variables-82"><a href="#ELM.land_carbon_variables-82"><span class="linenos">82</span></a><span class="sd">        with it, 7.6% short. Tom, 2026-12-07.&quot;&quot;&quot;</span>
+</span><span id="ELM.land_carbon_variables-83"><a href="#ELM.land_carbon_variables-83"><span class="linenos">83</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">,</span> <span class="s2">&quot;cCwd&quot;</span><span class="p">]</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Unconfirmed. Assuming cLitter, cVeg, and cSoil.</p>
+            <div class="docstring"><p>cCwd is a separate pool (234 Pg in 1850) that cLitter and cSoil leave out.
+Without it the 1pctCO2 bgc stock change falls 25% short of cumulative nbp;
+with it, 7.6% short. Tom, 2026-12-07.</p>
 </div>
 
 
@@ -466,9 +468,11 @@ not here. Returns an unweighted DataArray.</p>
                                     <div><dt><a href="core.html#WIEAdapter">wiemip_registry.core.WIEAdapter</a></dt>
                                 <dd id="ELM.OVERSHOOT_FACTORIALS" class="variable"><a href="core.html#WIEAdapter.OVERSHOOT_FACTORIALS">OVERSHOOT_FACTORIALS</a></dd>
                 <dd id="ELM.PROVISIONAL_DATA" class="variable"><a href="core.html#WIEAdapter.PROVISIONAL_DATA">PROVISIONAL_DATA</a></dd>
+                <dd id="ELM.PERCENT_TO_FRACTION" class="variable"><a href="core.html#WIEAdapter.PERCENT_TO_FRACTION">PERCENT_TO_FRACTION</a></dd>
                 <dd id="ELM.LAND_COVER_FRACTION_UNITS" class="variable"><a href="core.html#WIEAdapter.LAND_COVER_FRACTION_UNITS">LAND_COVER_FRACTION_UNITS</a></dd>
                 <dd id="ELM.PER_PFT_AREA" class="variable"><a href="core.html#WIEAdapter.PER_PFT_AREA">PER_PFT_AREA</a></dd>
                 <dd id="ELM.SPECIES_TO_CARBON" class="variable"><a href="core.html#WIEAdapter.SPECIES_TO_CARBON">SPECIES_TO_CARBON</a></dd>
+                <dd id="ELM.FIRE_N2O_UNITS" class="variable"><a href="core.html#WIEAdapter.FIRE_N2O_UNITS">FIRE_N2O_UNITS</a></dd>
                 <dd id="ELM.FACTORIAL_LAND_CARBON" class="variable"><a href="core.html#WIEAdapter.FACTORIAL_LAND_CARBON">FACTORIAL_LAND_CARBON</a></dd>
                 <dd id="ELM.disk_simulation" class="function"><a href="core.html#WIEAdapter.disk_simulation">disk_simulation</a></dd>
                 <dd id="ELM.factorials" class="variable"><a href="core.html#WIEAdapter.factorials">factorials</a></dd>

@@ -180,7 +180,7 @@
 </span><span id="JULES-91"><a href="#JULES-91"><span class="linenos"> 91</span></a>        <span class="s2">&quot;nOrgSoilLayer&quot;</span><span class="p">,</span>
 </span><span id="JULES-92"><a href="#JULES-92"><span class="linenos"> 92</span></a>        <span class="s2">&quot;nInorgSoilLayer&quot;</span><span class="p">,</span>
 </span><span id="JULES-93"><a href="#JULES-93"><span class="linenos"> 93</span></a>    <span class="p">}</span>
-</span><span id="JULES-94"><a href="#JULES-94"><span class="linenos"> 94</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">,</span> <span class="s2">&quot;burntareaPft&quot;</span><span class="p">}</span>
+</span><span id="JULES-94"><a href="#JULES-94"><span class="linenos"> 94</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">,</span> <span class="s2">&quot;burntareaPft&quot;</span><span class="p">,</span> <span class="s2">&quot;sftlf&quot;</span><span class="p">}</span>
 </span><span id="JULES-95"><a href="#JULES-95"><span class="linenos"> 95</span></a>    <span class="c1"># per m2 of PFT: the PFT sum matches the gridcell total only after x pftfrac</span>
 </span><span id="JULES-96"><a href="#JULES-96"><span class="linenos"> 96</span></a>    <span class="c1"># (Thomas Gasser, 2026-11-13)</span>
 </span><span id="JULES-97"><a href="#JULES-97"><span class="linenos"> 97</span></a>    <span class="n">PER_PFT_AREA</span> <span class="o">=</span> <span class="p">{</span>
@@ -400,7 +400,7 @@ listing.</p>
                             <div id="JULES.FRACTION_TO_PERCENT" class="classattr">
                                 <div class="attr variable">
             <span class="name">FRACTION_TO_PERCENT</span>        =
-<span class="default_value">{&#39;burntArea&#39;, &#39;burntareaPft&#39;}</span>
+<span class="default_value">{&#39;sftlf&#39;, &#39;burntArea&#39;, &#39;burntareaPft&#39;}</span>
 
         
     </div>
@@ -673,8 +673,10 @@ not here. Returns an unweighted DataArray.</p>
                                 <h5>Inherited Members</h5>
                                 <dl>
                                     <div><dt><a href="core.html#WIEAdapter">wiemip_registry.core.WIEAdapter</a></dt>
-                                <dd id="JULES.LAND_COVER_FRACTION_UNITS" class="variable"><a href="core.html#WIEAdapter.LAND_COVER_FRACTION_UNITS">LAND_COVER_FRACTION_UNITS</a></dd>
+                                <dd id="JULES.PERCENT_TO_FRACTION" class="variable"><a href="core.html#WIEAdapter.PERCENT_TO_FRACTION">PERCENT_TO_FRACTION</a></dd>
+                <dd id="JULES.LAND_COVER_FRACTION_UNITS" class="variable"><a href="core.html#WIEAdapter.LAND_COVER_FRACTION_UNITS">LAND_COVER_FRACTION_UNITS</a></dd>
                 <dd id="JULES.SPECIES_TO_CARBON" class="variable"><a href="core.html#WIEAdapter.SPECIES_TO_CARBON">SPECIES_TO_CARBON</a></dd>
+                <dd id="JULES.FIRE_N2O_UNITS" class="variable"><a href="core.html#WIEAdapter.FIRE_N2O_UNITS">FIRE_N2O_UNITS</a></dd>
                 <dd id="JULES.FACTORIAL_LAND_CARBON" class="variable"><a href="core.html#WIEAdapter.FACTORIAL_LAND_CARBON">FACTORIAL_LAND_CARBON</a></dd>
                 <dd id="JULES.disk_simulation" class="function"><a href="core.html#WIEAdapter.disk_simulation">disk_simulation</a></dd>
                 <dd id="JULES.factorials" class="variable"><a href="core.html#WIEAdapter.factorials">factorials</a></dd>
