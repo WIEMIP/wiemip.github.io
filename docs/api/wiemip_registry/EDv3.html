@@ -129,7 +129,7 @@
 </span><span id="EDv3-23"><a href="#EDv3-23"><span class="linenos"> 23</span></a>    <span class="n">FACTORIALS</span> <span class="o">=</span> <span class="p">{</span><span class="n">Factorial</span><span class="o">.</span><span class="n">baseline</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">Factorial</span><span class="o">.</span><span class="n">noFire</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="s2">&quot;_nofire&quot;</span><span class="p">}</span>
 </span><span id="EDv3-24"><a href="#EDv3-24"><span class="linenos"> 24</span></a>
 </span><span id="EDv3-25"><a href="#EDv3-25"><span class="linenos"> 25</span></a>    <span class="n">PROVISIONAL_DATA</span> <span class="o">=</span> <span class="p">((</span><span class="s2">&quot;1pctCO2&quot;</span><span class="p">,</span> <span class="s2">&quot;cVegpft&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;overshoot&quot;</span><span class="p">,</span> <span class="s2">&quot;cVegpft&quot;</span><span class="p">))</span>
-</span><span id="EDv3-26"><a href="#EDv3-26"><span class="linenos"> 26</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">}</span>
+</span><span id="EDv3-26"><a href="#EDv3-26"><span class="linenos"> 26</span></a>    <span class="n">FRACTION_TO_PERCENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;burntArea&quot;</span><span class="p">,</span> <span class="s2">&quot;sftlf&quot;</span><span class="p">}</span>
 </span><span id="EDv3-27"><a href="#EDv3-27"><span class="linenos"> 27</span></a>
 </span><span id="EDv3-28"><a href="#EDv3-28"><span class="linenos"> 28</span></a>    <span class="n">wiemip_to_edv3_variable_mapping</span> <span class="o">=</span> <span class="p">{</span>
 </span><span id="EDv3-29"><a href="#EDv3-29"><span class="linenos"> 29</span></a>        <span class="s2">&quot;tveg&quot;</span><span class="p">:</span> <span class="s2">&quot;tran&quot;</span><span class="p">,</span>
@@ -270,7 +270,7 @@ variable) by name, and a combination that wasn't uploaded simply fails when
                             <div id="EDv3.FRACTION_TO_PERCENT" class="classattr">
                                 <div class="attr variable">
             <span class="name">FRACTION_TO_PERCENT</span>        =
-<span class="default_value">{&#39;burntArea&#39;}</span>
+<span class="default_value">{&#39;sftlf&#39;, &#39;burntArea&#39;}</span>
 
         
     </div>
@@ -482,8 +482,11 @@ not here. Returns an unweighted DataArray.</p>
                                     <div><dt><a href="core.html#WIEAdapter">wiemip_registry.core.WIEAdapter</a></dt>
                                 <dd id="EDv3.OVERSHOOT_FACTORIALS" class="variable"><a href="core.html#WIEAdapter.OVERSHOOT_FACTORIALS">OVERSHOOT_FACTORIALS</a></dd>
                 <dd id="EDv3.LAYERED_VARIABLES" class="variable"><a href="core.html#WIEAdapter.LAYERED_VARIABLES">LAYERED_VARIABLES</a></dd>
+                <dd id="EDv3.PERCENT_TO_FRACTION" class="variable"><a href="core.html#WIEAdapter.PERCENT_TO_FRACTION">PERCENT_TO_FRACTION</a></dd>
+                <dd id="EDv3.LAND_COVER_FRACTION_UNITS" class="variable"><a href="core.html#WIEAdapter.LAND_COVER_FRACTION_UNITS">LAND_COVER_FRACTION_UNITS</a></dd>
                 <dd id="EDv3.PER_PFT_AREA" class="variable"><a href="core.html#WIEAdapter.PER_PFT_AREA">PER_PFT_AREA</a></dd>
                 <dd id="EDv3.SPECIES_TO_CARBON" class="variable"><a href="core.html#WIEAdapter.SPECIES_TO_CARBON">SPECIES_TO_CARBON</a></dd>
+                <dd id="EDv3.FIRE_N2O_UNITS" class="variable"><a href="core.html#WIEAdapter.FIRE_N2O_UNITS">FIRE_N2O_UNITS</a></dd>
                 <dd id="EDv3.FACTORIAL_LAND_CARBON" class="variable"><a href="core.html#WIEAdapter.FACTORIAL_LAND_CARBON">FACTORIAL_LAND_CARBON</a></dd>
                 <dd id="EDv3.disk_simulation" class="function"><a href="core.html#WIEAdapter.disk_simulation">disk_simulation</a></dd>
                 <dd id="EDv3.factorials" class="variable"><a href="core.html#WIEAdapter.factorials">factorials</a></dd>
