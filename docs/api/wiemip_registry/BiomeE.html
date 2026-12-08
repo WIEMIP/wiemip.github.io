@@ -158,9 +158,9 @@
 </span><span id="BiomeE-63"><a href="#BiomeE-63"><span class="linenos"> 63</span></a>
 </span><span id="BiomeE-64"><a href="#BiomeE-64"><span class="linenos"> 64</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">land_carbon_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 </span><span id="BiomeE-65"><a href="#BiomeE-65"><span class="linenos"> 65</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="BiomeE-66"><a href="#BiomeE-66"><span class="linenos"> 66</span></a><span class="sd">        Confirmed. Assuming cLitter, cVeg, and cSoil.</span>
+</span><span id="BiomeE-66"><a href="#BiomeE-66"><span class="linenos"> 66</span></a><span class="sd">        cLitter, cVeg, cSoil and cCwd. cOther is already inside cVeg.</span>
 </span><span id="BiomeE-67"><a href="#BiomeE-67"><span class="linenos"> 67</span></a><span class="sd">        &quot;&quot;&quot;</span>
-</span><span id="BiomeE-68"><a href="#BiomeE-68"><span class="linenos"> 68</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">]</span>
+</span><span id="BiomeE-68"><a href="#BiomeE-68"><span class="linenos"> 68</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">,</span> <span class="s2">&quot;cCwd&quot;</span><span class="p">]</span>
 </span><span id="BiomeE-69"><a href="#BiomeE-69"><span class="linenos"> 69</span></a>
 </span><span id="BiomeE-70"><a href="#BiomeE-70"><span class="linenos"> 70</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">one_pct_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">simulation</span><span class="p">,</span> <span class="n">forcing</span><span class="p">,</span> <span class="n">factorial</span><span class="p">,</span> <span class="n">variable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 </span><span id="BiomeE-71"><a href="#BiomeE-71"><span class="linenos"> 71</span></a>        <span class="n">cad</span> <span class="o">=</span> <span class="s2">&quot;yr&quot;</span> <span class="k">if</span> <span class="n">variable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ANNUAL</span> <span class="ow">or</span> <span class="n">core</span><span class="o">.</span><span class="n">is_annual</span><span class="p">(</span><span class="n">variable</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;mon&quot;</span>
@@ -348,13 +348,13 @@ variable) by name, and a combination that wasn't uploaded simply fails when
     <a class="headerlink" href="#BiomeE.land_carbon_variables"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="BiomeE.land_carbon_variables-64"><a href="#BiomeE.land_carbon_variables-64"><span class="linenos">64</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">land_carbon_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 </span><span id="BiomeE.land_carbon_variables-65"><a href="#BiomeE.land_carbon_variables-65"><span class="linenos">65</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="BiomeE.land_carbon_variables-66"><a href="#BiomeE.land_carbon_variables-66"><span class="linenos">66</span></a><span class="sd">        Confirmed. Assuming cLitter, cVeg, and cSoil.</span>
+</span><span id="BiomeE.land_carbon_variables-66"><a href="#BiomeE.land_carbon_variables-66"><span class="linenos">66</span></a><span class="sd">        cLitter, cVeg, cSoil and cCwd. cOther is already inside cVeg.</span>
 </span><span id="BiomeE.land_carbon_variables-67"><a href="#BiomeE.land_carbon_variables-67"><span class="linenos">67</span></a><span class="sd">        &quot;&quot;&quot;</span>
-</span><span id="BiomeE.land_carbon_variables-68"><a href="#BiomeE.land_carbon_variables-68"><span class="linenos">68</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">]</span>
+</span><span id="BiomeE.land_carbon_variables-68"><a href="#BiomeE.land_carbon_variables-68"><span class="linenos">68</span></a>        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;cLitter&quot;</span><span class="p">,</span> <span class="s2">&quot;cVeg&quot;</span><span class="p">,</span> <span class="s2">&quot;cSoil&quot;</span><span class="p">,</span> <span class="s2">&quot;cCwd&quot;</span><span class="p">]</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Confirmed. Assuming cLitter, cVeg, and cSoil.</p>
+            <div class="docstring"><p>cLitter, cVeg, cSoil and cCwd. cOther is already inside cVeg.</p>
 </div>
 
 
