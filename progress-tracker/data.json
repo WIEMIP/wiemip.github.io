@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:55:44+00:00",
- "registry_version": "0.1.1.dev292+g9484629fb",
+ "generated_at": "2026-12-09T20:18:38+00:00",
+ "registry_version": "0.1.1.dev293+gfcedb37eb",
  "variables_total": 178,
  "gcm_forcings": [
   "ukesm",
