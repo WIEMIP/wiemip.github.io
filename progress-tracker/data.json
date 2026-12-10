@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T20:18:38+00:00",
+ "generated_at": "2026-12-10T22:12:54+00:00",
  "registry_version": "0.1.1.dev293+gfcedb37eb",
  "variables_total": 178,
  "gcm_forcings": [
@@ -2404,7 +2404,7 @@
    "empty": false,
    "poc": "Vivek Arora / Sal Curasi",
    "files": {
-    "1pctCO2": 2592,
+    "1pctCO2": 1331,
     "overshoot": 0
    },
    "mapped": {
@@ -12302,16 +12302,16 @@
    "empty": false,
    "poc": "Tom Colligan",
    "files": {
-    "1pctCO2": 5800,
-    "overshoot": 4709
+    "1pctCO2": 5640,
+    "overshoot": 4526
    },
    "mapped": {
     "1pctCO2": true,
     "overshoot": true
    },
    "reference": {
-    "1pctCO2": 80,
-    "overshoot": 81
+    "1pctCO2": 77,
+    "overshoot": 78
    },
    "factorials": {
     "1pctCO2": [
@@ -12329,49 +12329,49 @@
       "factorial": "baseline",
       "simulation": "bgc",
       "forcing": "stable",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "baseline",
       "simulation": "cou",
       "forcing": "ukesm",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "baseline",
       "simulation": "cou",
       "forcing": "ipsl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "baseline",
       "simulation": "cou",
       "forcing": "gfdl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "baseline",
       "simulation": "ctrl",
       "forcing": "stable",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "baseline",
       "simulation": "rad",
       "forcing": "ukesm",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "baseline",
       "simulation": "rad",
       "forcing": "ipsl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "baseline",
       "simulation": "rad",
       "forcing": "gfdl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noFire",
@@ -12425,145 +12425,145 @@
       "factorial": "noNitrogen",
       "simulation": "bgc",
       "forcing": "stable",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noNitrogen",
       "simulation": "cou",
       "forcing": "ukesm",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noNitrogen",
       "simulation": "cou",
       "forcing": "ipsl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noNitrogen",
       "simulation": "cou",
       "forcing": "gfdl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noNitrogen",
       "simulation": "ctrl",
       "forcing": "stable",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noNitrogen",
       "simulation": "rad",
       "forcing": "ukesm",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noNitrogen",
       "simulation": "rad",
       "forcing": "ipsl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noNitrogen",
       "simulation": "rad",
       "forcing": "gfdl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noPermafrost",
       "simulation": "bgc",
       "forcing": "stable",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noPermafrost",
       "simulation": "cou",
       "forcing": "ukesm",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noPermafrost",
       "simulation": "cou",
       "forcing": "ipsl",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noPermafrost",
       "simulation": "cou",
       "forcing": "gfdl",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noPermafrost",
       "simulation": "ctrl",
       "forcing": "stable",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noPermafrost",
       "simulation": "rad",
       "forcing": "ukesm",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noPermafrost",
       "simulation": "rad",
       "forcing": "ipsl",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noPermafrost",
       "simulation": "rad",
       "forcing": "gfdl",
-      "vars": 76
+      "vars": 73
      },
      {
       "factorial": "noDynVeg",
       "simulation": "bgc",
       "forcing": "stable",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noDynVeg",
       "simulation": "cou",
       "forcing": "ukesm",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noDynVeg",
       "simulation": "cou",
       "forcing": "ipsl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noDynVeg",
       "simulation": "cou",
       "forcing": "gfdl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noDynVeg",
       "simulation": "ctrl",
       "forcing": "stable",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noDynVeg",
       "simulation": "rad",
       "forcing": "ukesm",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noDynVeg",
       "simulation": "rad",
       "forcing": "ipsl",
-      "vars": 80
+      "vars": 77
      },
      {
       "factorial": "noDynVeg",
       "simulation": "rad",
       "forcing": "gfdl",
-      "vars": 80
+      "vars": 77
      }
     ],
     "overshoot": [
@@ -12571,217 +12571,217 @@
       "factorial": "baseline",
       "simulation": "l",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "l",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "l",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hl",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hl",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hl",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hl_ctap",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hl_ctap",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hl_ctap",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "m",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "m",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "m",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hist",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hist",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "hist",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ctrl",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ctrl",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ctrl",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_ctap",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_ctap",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_ctap",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ml",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ml",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ml",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ml_ctap",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ml_ctap",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "ml_ctap",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_1p5_ctap",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_1p5_ctap",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_1p5_ctap",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_cf_polmip",
       "forcing": "ukesm",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_cf_polmip",
       "forcing": "ipsl",
-      "vars": 81
+      "vars": 78
      },
      {
       "factorial": "baseline",
       "simulation": "vl_cf_polmip",
       "forcing": "gfdl",
-      "vars": 81
+      "vars": 78
      }
     ]
    },
@@ -12793,13 +12793,13 @@
        {
         "simulation": "ctrl",
         "forcing": "stable",
-        "vars": 80,
+        "vars": 77,
         "state": "complete"
        },
        {
         "simulation": "bgc",
         "forcing": "stable",
-        "vars": 80,
+        "vars": 77,
         "state": "complete"
        }
       ]
@@ -12810,7 +12810,7 @@
        {
         "simulation": "cou",
         "forcing": "ukesm",
-        "vars": 80,
+        "vars": 77,
         "state": "complete"
        }
       ]
@@ -12821,7 +12821,7 @@
        {
         "simulation": "cou",
         "forcing": "ipsl",
-        "vars": 80,
+        "vars": 77,
         "state": "complete"
        }
       ]
@@ -12832,7 +12832,7 @@
        {
         "simulation": "cou",
         "forcing": "gfdl",
-        "vars": 80,
+        "vars": 77,
         "state": "complete"
        }
       ]
@@ -12845,7 +12845,7 @@
        {
         "simulation": "hist",
         "forcing": "any pattern",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        }
       ]
@@ -12856,25 +12856,25 @@
        {
         "simulation": "l",
         "forcing": "ukesm",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "hl",
         "forcing": "ukesm",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "hl_ctap",
         "forcing": "ukesm",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "m",
         "forcing": "ukesm",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        }
       ]
@@ -12885,25 +12885,25 @@
        {
         "simulation": "l",
         "forcing": "ipsl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "hl",
         "forcing": "ipsl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "hl_ctap",
         "forcing": "ipsl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "m",
         "forcing": "ipsl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        }
       ]
@@ -12914,25 +12914,25 @@
        {
         "simulation": "l",
         "forcing": "gfdl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "hl",
         "forcing": "gfdl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "hl_ctap",
         "forcing": "gfdl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        },
        {
         "simulation": "m",
         "forcing": "gfdl",
-        "vars": 81,
+        "vars": 78,
         "state": "complete"
        }
       ]
@@ -12945,19 +12945,19 @@
         {
          "simulation": "hist",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "hist",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "hist",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -12970,19 +12970,19 @@
         {
          "simulation": "ctrl",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "ctrl",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "ctrl",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -12995,19 +12995,19 @@
         {
          "simulation": "vl",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13020,19 +13020,19 @@
         {
          "simulation": "vl_ctap",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl_ctap",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl_ctap",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13045,19 +13045,19 @@
         {
          "simulation": "l",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "l",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "l",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13070,19 +13070,19 @@
         {
          "simulation": "m",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "m",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "m",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13095,19 +13095,19 @@
         {
          "simulation": "ml",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "ml",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "ml",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13120,19 +13120,19 @@
         {
          "simulation": "ml_ctap",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "ml_ctap",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "ml_ctap",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13145,19 +13145,19 @@
         {
          "simulation": "hl",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "hl",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "hl",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13170,19 +13170,19 @@
         {
          "simulation": "hl_ctap",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "hl_ctap",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "hl_ctap",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13195,19 +13195,19 @@
         {
          "simulation": "vl_1p5_ctap",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl_1p5_ctap",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl_1p5_ctap",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13220,19 +13220,19 @@
         {
          "simulation": "vl_cf_polmip",
          "forcing": "ukesm",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl_cf_polmip",
          "forcing": "ipsl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         },
         {
          "simulation": "vl_cf_polmip",
          "forcing": "gfdl",
-         "vars": 81,
+         "vars": 78,
          "state": "complete"
         }
        ],
@@ -13285,31 +13285,31 @@
       {
        "simulation": "ctrl",
        "forcing": "stable",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "bgc",
        "forcing": "stable",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ukesm",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ipsl",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "gfdl",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       }
      ]
@@ -13321,31 +13321,31 @@
       {
        "simulation": "ctrl",
        "forcing": "stable",
-       "vars": 76,
+       "vars": 73,
        "state": "complete"
       },
       {
        "simulation": "bgc",
        "forcing": "stable",
-       "vars": 76,
+       "vars": 73,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ukesm",
-       "vars": 76,
+       "vars": 73,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ipsl",
-       "vars": 76,
+       "vars": 73,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "gfdl",
-       "vars": 76,
+       "vars": 73,
        "state": "complete"
       }
      ]
@@ -13357,31 +13357,31 @@
       {
        "simulation": "ctrl",
        "forcing": "stable",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "bgc",
        "forcing": "stable",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ukesm",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ipsl",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "gfdl",
-       "vars": 80,
+       "vars": 77,
        "state": "complete"
       }
      ]
