@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-13T21:08:01+00:00",
- "registry_version": "0.1.1.dev296+g45d629dd3",
+ "generated_at": "2026-12-15T01:03:20+00:00",
+ "registry_version": "0.1.1.dev300+g000f39678",
  "variables_total": 178,
  "gcm_forcings": [
   "ukesm",
@@ -1178,7 +1178,7 @@
    "poc": "Paul Lerner",
    "files": {
     "1pctCO2": 461,
-    "overshoot": 260
+    "overshoot": 312
    },
    "mapped": {
     "1pctCO2": true,
@@ -1294,6 +1294,12 @@
       "factorial": "baseline",
       "simulation": "hist",
       "forcing": "gfdl",
+      "vars": 52
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ctrl",
+      "forcing": "ukesm",
       "vars": 52
      }
     ]
@@ -1478,13 +1484,13 @@
       },
       {
        "name": "ctrl",
-       "status": "red",
+       "status": "green",
        "runs": [
         {
          "simulation": "ctrl",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 52,
+         "state": "complete"
         },
         {
          "simulation": "ctrl",
@@ -12302,7 +12308,7 @@
    "empty": false,
    "poc": "Tom Colligan",
    "files": {
-    "1pctCO2": 2968,
+    "1pctCO2": 2992,
     "overshoot": 2496
    },
    "mapped": {
@@ -12310,7 +12316,7 @@
     "overshoot": true
    },
    "reference": {
-    "1pctCO2": 77,
+    "1pctCO2": 80,
     "overshoot": 78
    },
    "factorials": {
@@ -12425,49 +12431,49 @@
       "factorial": "noNitrogen",
       "simulation": "bgc",
       "forcing": "stable",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noNitrogen",
       "simulation": "cou",
       "forcing": "ukesm",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noNitrogen",
       "simulation": "cou",
       "forcing": "ipsl",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noNitrogen",
       "simulation": "cou",
       "forcing": "gfdl",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noNitrogen",
       "simulation": "ctrl",
       "forcing": "stable",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noNitrogen",
       "simulation": "rad",
       "forcing": "ukesm",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noNitrogen",
       "simulation": "rad",
       "forcing": "ipsl",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noNitrogen",
       "simulation": "rad",
       "forcing": "gfdl",
-      "vars": 77
+      "vars": 80
      },
      {
       "factorial": "noPermafrost",
@@ -13285,31 +13291,31 @@
       {
        "simulation": "ctrl",
        "forcing": "stable",
-       "vars": 77,
+       "vars": 80,
        "state": "complete"
       },
       {
        "simulation": "bgc",
        "forcing": "stable",
-       "vars": 77,
+       "vars": 80,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ukesm",
-       "vars": 77,
+       "vars": 80,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ipsl",
-       "vars": 77,
+       "vars": 80,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "gfdl",
-       "vars": 77,
+       "vars": 80,
        "state": "complete"
       }
      ]
