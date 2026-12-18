@@ -1,4 +1,4 @@
-# Nightly rebuild of /docs/api (pdoc) from the registry's main branch.
+# Nightly rebuild of /docs/api (pdoc) and /changelog/ from the registry's main branch.
 #
 # Checks out WIEMIP/wiemip-data-registry@main beside the site, runs docs/build_api.sh
 # against it, and commits docs/api/ if anything changed. GitHub Pages then redeploys
@@ -44,11 +44,15 @@ jobs:
           rm -rf docs/api
           bash docs/build_api.sh
 
+      # /changelog/ and the home-page card date come from the registry's CHANGELOG.md.
+      - name: Build changelog
+        run: uv run --with markdown python changelog/build_changelog.py registry
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/api
-          git commit -m "api docs: rebuilt from wiemip-data-registry@$(git -C registry rev-parse --short HEAD)" || { echo "nothing changed"; exit 0; }
+          git add docs/api changelog/index.html index.html
+          git commit -m "api docs + changelog: rebuilt from wiemip-data-registry@$(git -C registry rev-parse --short HEAD)" || { echo "nothing changed"; exit 0; }
           git pull --rebase
           git push
