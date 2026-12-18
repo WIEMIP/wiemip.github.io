@@ -19,7 +19,7 @@
     <title>WIEMIP hub</title>
     <id>wiemip-motd-2026-09-08</id>
     <updated>2026-09-08T12:00:00Z</updated>
-    <summary>Deadline for model submissions: Dec 1, 2026.</summary>
+    <summary>Note: ORCHIDEE and CLM-FATES have uploaded a land fraction file, so please re-run your analyses for these models</summary>
     <link rel="alternate" href="https://wiemip.github.io/docs/"/>
   </entry>
 </feed>
