@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T12:41:31+00:00",
- "registry_version": "0.1.1.dev306+g87057510f",
+ "generated_at": "2026-12-18T12:17:05+00:00",
+ "registry_version": "0.1.1.dev312+g30a93cc95",
  "variables_total": 178,
  "gcm_forcings": [
   "ukesm",
@@ -4343,7 +4343,7 @@
    "empty": false,
    "poc": "Rosie Fisher",
    "files": {
-    "1pctCO2": 463,
+    "1pctCO2": 465,
     "overshoot": 645
    },
    "mapped": {
@@ -15706,16 +15706,16 @@
    "empty": false,
    "poc": "\u2014",
    "files": {
-    "1pctCO2": 182,
-    "overshoot": 150
+    "1pctCO2": 180,
+    "overshoot": 151
    },
    "mapped": {
     "1pctCO2": true,
     "overshoot": true
    },
    "reference": {
-    "1pctCO2": 31,
-    "overshoot": 30
+    "1pctCO2": 30,
+    "overshoot": 31
    },
    "factorials": {
     "1pctCO2": [
@@ -15730,193 +15730,37 @@
       "factorial": "baseline",
       "simulation": "bgc",
       "forcing": "stable",
-      "vars": 31
+      "vars": 30
      },
      {
       "factorial": "baseline",
       "simulation": "cou",
       "forcing": "ukesm",
-      "vars": 31
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "cou",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "cou",
-      "forcing": "gfdl",
-      "vars": 1
+      "vars": 30
      },
      {
       "factorial": "baseline",
       "simulation": "ctrl",
       "forcing": "stable",
-      "vars": 31
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "rad",
-      "forcing": "ukesm",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "rad",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "rad",
-      "forcing": "gfdl",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "bgc_ndep",
-      "forcing": "stable",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "cou_ndep",
-      "forcing": "ukesm",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "cou_ndep",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "cou_ndep",
-      "forcing": "gfdl",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "rad_ndep",
-      "forcing": "ukesm",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "rad_ndep",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "rad_ndep",
-      "forcing": "gfdl",
-      "vars": 1
-     },
-     {
-      "factorial": "baseline",
-      "simulation": "ctrl_ndep",
-      "forcing": "stable",
-      "vars": 1
+      "vars": 30
      },
      {
       "factorial": "noPermafrost",
       "simulation": "bgc",
       "forcing": "stable",
-      "vars": 31
+      "vars": 30
      },
      {
       "factorial": "noPermafrost",
       "simulation": "cou",
       "forcing": "ukesm",
-      "vars": 31
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "cou",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "cou",
-      "forcing": "gfdl",
-      "vars": 1
+      "vars": 30
      },
      {
       "factorial": "noPermafrost",
       "simulation": "ctrl",
       "forcing": "stable",
-      "vars": 31
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "rad",
-      "forcing": "ukesm",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "rad",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "rad",
-      "forcing": "gfdl",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "bgc_ndep",
-      "forcing": "stable",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "cou_ndep",
-      "forcing": "ukesm",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "cou_ndep",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "cou_ndep",
-      "forcing": "gfdl",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "rad_ndep",
-      "forcing": "ukesm",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "rad_ndep",
-      "forcing": "ipsl",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "rad_ndep",
-      "forcing": "gfdl",
-      "vars": 1
-     },
-     {
-      "factorial": "noPermafrost",
-      "simulation": "ctrl_ndep",
-      "forcing": "stable",
-      "vars": 1
+      "vars": 30
      }
     ],
     "overshoot": [
@@ -15924,31 +15768,217 @@
       "factorial": "baseline",
       "simulation": "l",
       "forcing": "ukesm",
-      "vars": 30
+      "vars": 31
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "l",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "l",
+      "forcing": "gfdl",
+      "vars": 1
      },
      {
       "factorial": "baseline",
       "simulation": "hl",
       "forcing": "ukesm",
-      "vars": 30
+      "vars": 31
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "hl",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "hl",
+      "forcing": "gfdl",
+      "vars": 1
      },
      {
       "factorial": "baseline",
       "simulation": "hl_ctap",
       "forcing": "ukesm",
-      "vars": 30
+      "vars": 31
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "hl_ctap",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "hl_ctap",
+      "forcing": "gfdl",
+      "vars": 1
      },
      {
       "factorial": "baseline",
       "simulation": "m",
       "forcing": "ukesm",
-      "vars": 30
+      "vars": 31
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "m",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "m",
+      "forcing": "gfdl",
+      "vars": 1
      },
      {
       "factorial": "baseline",
       "simulation": "hist",
       "forcing": "ukesm",
-      "vars": 30
+      "vars": 31
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "hist",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "hist",
+      "forcing": "gfdl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ctrl",
+      "forcing": "ukesm",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ctrl",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ctrl",
+      "forcing": "gfdl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl",
+      "forcing": "ukesm",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl",
+      "forcing": "gfdl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_ctap",
+      "forcing": "ukesm",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_ctap",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_ctap",
+      "forcing": "gfdl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ml",
+      "forcing": "ukesm",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ml",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ml",
+      "forcing": "gfdl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ml_ctap",
+      "forcing": "ukesm",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ml_ctap",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "ml_ctap",
+      "forcing": "gfdl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_1p5_ctap",
+      "forcing": "ukesm",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_1p5_ctap",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_1p5_ctap",
+      "forcing": "gfdl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_cf_polmip",
+      "forcing": "ukesm",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_cf_polmip",
+      "forcing": "ipsl",
+      "vars": 1
+     },
+     {
+      "factorial": "baseline",
+      "simulation": "vl_cf_polmip",
+      "forcing": "gfdl",
+      "vars": 1
      }
     ]
    },
@@ -15960,13 +15990,13 @@
        {
         "simulation": "ctrl",
         "forcing": "stable",
-        "vars": 31,
+        "vars": 30,
         "state": "complete"
        },
        {
         "simulation": "bgc",
         "forcing": "stable",
-        "vars": 31,
+        "vars": 30,
         "state": "complete"
        }
       ]
@@ -15977,30 +16007,30 @@
        {
         "simulation": "cou",
         "forcing": "ukesm",
-        "vars": 31,
+        "vars": 30,
         "state": "complete"
        }
       ]
      },
      "ipsl": {
-      "status": "yellow",
+      "status": "red",
       "runs": [
        {
         "simulation": "cou",
         "forcing": "ipsl",
-        "vars": 1,
-        "state": "partial"
+        "vars": 0,
+        "state": "absent"
        }
       ]
      },
      "gfdl": {
-      "status": "yellow",
+      "status": "red",
       "runs": [
        {
         "simulation": "cou",
         "forcing": "gfdl",
-        "vars": 1,
-        "state": "partial"
+        "vars": 0,
+        "state": "absent"
        }
       ]
      }
@@ -16012,7 +16042,7 @@
        {
         "simulation": "hist",
         "forcing": "any pattern",
-        "vars": 30,
+        "vars": 31,
         "state": "complete"
        }
       ]
@@ -16023,84 +16053,84 @@
        {
         "simulation": "l",
         "forcing": "ukesm",
-        "vars": 30,
+        "vars": 31,
         "state": "complete"
        },
        {
         "simulation": "hl",
         "forcing": "ukesm",
-        "vars": 30,
+        "vars": 31,
         "state": "complete"
        },
        {
         "simulation": "hl_ctap",
         "forcing": "ukesm",
-        "vars": 30,
+        "vars": 31,
         "state": "complete"
        },
        {
         "simulation": "m",
         "forcing": "ukesm",
-        "vars": 30,
+        "vars": 31,
         "state": "complete"
        }
       ]
      },
      "ipsl": {
-      "status": "red",
+      "status": "yellow",
       "runs": [
        {
         "simulation": "l",
         "forcing": "ipsl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        },
        {
         "simulation": "hl",
         "forcing": "ipsl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        },
        {
         "simulation": "hl_ctap",
         "forcing": "ipsl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        },
        {
         "simulation": "m",
         "forcing": "ipsl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        }
       ]
      },
      "gfdl": {
-      "status": "red",
+      "status": "yellow",
       "runs": [
        {
         "simulation": "l",
         "forcing": "gfdl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        },
        {
         "simulation": "hl",
         "forcing": "gfdl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        },
        {
         "simulation": "hl_ctap",
         "forcing": "gfdl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        },
        {
         "simulation": "m",
         "forcing": "gfdl",
-        "vars": 0,
-        "state": "absent"
+        "vars": 1,
+        "state": "partial"
        }
       ]
      },
@@ -16112,95 +16142,95 @@
         {
          "simulation": "hist",
          "forcing": "ukesm",
-         "vars": 30,
+         "vars": 31,
          "state": "complete"
         },
         {
          "simulation": "hist",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "hist",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": true
       },
       {
        "name": "ctrl",
-       "status": "red",
+       "status": "yellow",
        "runs": [
         {
          "simulation": "ctrl",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "ctrl",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "ctrl",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": false
       },
       {
        "name": "vl",
-       "status": "red",
+       "status": "yellow",
        "runs": [
         {
          "simulation": "vl",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": false
       },
       {
        "name": "vl_ctap",
-       "status": "red",
+       "status": "yellow",
        "runs": [
         {
          "simulation": "vl_ctap",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl_ctap",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl_ctap",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": false
@@ -16212,20 +16242,20 @@
         {
          "simulation": "l",
          "forcing": "ukesm",
-         "vars": 30,
+         "vars": 31,
          "state": "complete"
         },
         {
          "simulation": "l",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "l",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": true
@@ -16237,70 +16267,70 @@
         {
          "simulation": "m",
          "forcing": "ukesm",
-         "vars": 30,
+         "vars": 31,
          "state": "complete"
         },
         {
          "simulation": "m",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "m",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": true
       },
       {
        "name": "ml",
-       "status": "red",
+       "status": "yellow",
        "runs": [
         {
          "simulation": "ml",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "ml",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "ml",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": false
       },
       {
        "name": "ml_ctap",
-       "status": "red",
+       "status": "yellow",
        "runs": [
         {
          "simulation": "ml_ctap",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "ml_ctap",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "ml_ctap",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": false
@@ -16312,20 +16342,20 @@
         {
          "simulation": "hl",
          "forcing": "ukesm",
-         "vars": 30,
+         "vars": 31,
          "state": "complete"
         },
         {
          "simulation": "hl",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "hl",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": true
@@ -16337,70 +16367,70 @@
         {
          "simulation": "hl_ctap",
          "forcing": "ukesm",
-         "vars": 30,
+         "vars": 31,
          "state": "complete"
         },
         {
          "simulation": "hl_ctap",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "hl_ctap",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": true
       },
       {
        "name": "vl_1p5_ctap",
-       "status": "red",
+       "status": "yellow",
        "runs": [
         {
          "simulation": "vl_1p5_ctap",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl_1p5_ctap",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl_1p5_ctap",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": false
       },
       {
        "name": "vl_cf_polmip",
-       "status": "red",
+       "status": "yellow",
        "runs": [
         {
          "simulation": "vl_cf_polmip",
          "forcing": "ukesm",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl_cf_polmip",
          "forcing": "ipsl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         },
         {
          "simulation": "vl_cf_polmip",
          "forcing": "gfdl",
-         "vars": 0,
-         "state": "absent"
+         "vars": 1,
+         "state": "partial"
         }
        ],
        "required": false
@@ -16416,32 +16446,32 @@
       {
        "simulation": "ctrl",
        "forcing": "stable",
-       "vars": 31,
+       "vars": 30,
        "state": "complete"
       },
       {
        "simulation": "bgc",
        "forcing": "stable",
-       "vars": 31,
+       "vars": 30,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ukesm",
-       "vars": 31,
+       "vars": 30,
        "state": "complete"
       },
       {
        "simulation": "cou",
        "forcing": "ipsl",
-       "vars": 1,
-       "state": "partial"
+       "vars": 0,
+       "state": "absent"
       },
       {
        "simulation": "cou",
        "forcing": "gfdl",
-       "vars": 1,
-       "state": "partial"
+       "vars": 0,
+       "state": "absent"
       }
      ]
     }
