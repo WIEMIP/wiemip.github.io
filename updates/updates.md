@@ -9,6 +9,64 @@
 
 A record of emails sent to the WIEMIP community. 
 
+## 14 December 2026
+
+The IPCC Working Group I writing teams are in final stretch of developing the second order drafts and responding to comments from the first order drafts. If there are analyses and paper drafts you have in preparation that you think are responsive to IPCC and are not in touch with author teams please let me know so we can try to help communicate your work.
+
+After conversations at AGU, we are researching methods to perform AI validation without uploading original work to maintain confidentiality (due to concerns about AI systems being trained on novel work). We will aim to provide a platform or recommendation for confidential application of AI validation in the coming weeks.
+
+### Updates and calls for information
+
+- Data as read through the wiemip_registry Python package is finalized. We’re still having cluster issues so please stay tuned for a materialized version of the final data.
+- Authors: We would like to collect WIEMIP analysis code under the WIEMIP Github organization. This will provide a centralized public record of data and code versions for all analysis. I’ll be reaching out in the coming weeks to set up a Github repository for your code.
+- Please send me details on any completed or upcoming presentations. This helps for tracking WIEMIP, and we’ll make them visible on [this page](/publications/).
+
+### Upcoming meetings
+
+- Olivia and Alex are leading a WIEMIP vegetation phenology meeting Dec 15 at 3PM UTC (4–5 pm CET; link in the email). They’ll present results so far on the saturation, recovery and irreversibility of vegetation phenology under climate overshoot.
+- WIEMIP team permafrost on Dec 16th at 3PM UTC (link in the email).
+- WIEMIP data discussion on Dec 16th at 4PM UTC (link in the email).
+- Yi Xi is leading a permafrost meeting, Dec 18th at 2PM UTC (link in the email).
+
+## 7 December 2026
+
+Our HPC has been experiencing outages so validation is proceeding slower than planned, but at this point we do not envision any major changes to WIEMIP data read through the registry, with the exception of BiomeE overshoot data. We expect those data to be reprocessed by the start of next week. Thanks to all for your help in validating the WIEMIP archive.
+
+Author note: expect your analysis code to be independently audited by AI once manuscripts come out (see [climateerrata.org](https://climateerrata.org)). This is becoming a common practice in science and it may be worth your time to run your code through an AI system to check for bugs before publication to avoid erratum or retraction.
+
+### Upcoming meetings & info
+
+- We’ll have a discussion on publishing WIEMIP data 16/12/2026 at 4PM UTC (link in the email). We’ll use this time to share our plans for archiving WIEMIP including possible hosting services.
+- Mousong Wu is leading a meeting on compound extremes on 10/12/2026 at 1PM UTC (link in the email).
+- Olivia Hau and Alex Winkler are leading a paper titled “Saturation, Recovery and Irreversibility of Vegetation Phenology under Climate Overshoot in the WIEMIP land model ensemble”. Please fill out this [when2meet](https://www.when2meet.com/?40233390-7853A) if you’d like to join the discussion. See below for a short note from Olivia and Alex.
+
+### Phenology under overshoot paper
+
+We are writing a WIEMIP paper on the saturation, recovery and irreversibility of vegetation phenology under climate overshoot. You can find the synopsis below.
+
+If you'd like to join the discussion and help shape the paper, please put your availability in this [when2meet](https://www.when2meet.com/?40233390-7853A) for the week of Monday 14 December, 16:00–18:00 CET.
+
+At the meeting we'll present the current state of the draft.
+
+**Working title:** Saturation, Recovery and Irreversibility of Vegetation Phenology under Climate Overshoot in the WIEMIP land model ensemble
+
+**Aim:** We assess how land surface phenology in the WIEMIP models responds to warming, whether these shifts saturate, and whether they recover after a temperature peak. The paper is phenology-focused: start of season (SOS), end of season (EOS) and growing-season length (GSL), benchmarked against satellite observations, with consequences for carbon, water and energy fluxes. Vegetation composition shifts (shifting PFTs) are considered only as a driver of apparent phenology change.
+
+- **RQ1:** What are the phenology–temperature sensitivities (SOS, EOS, GSL in days K<sup>-1</sup>) in observations and in WIEMIP models under 1% CO2 forcing?
+- **RQ2:** Under overshoot, do phenology shifts saturate, and do they recover once temperature declines? How much of the apparent change stems from PFT composition shifts?
+- **RQ3:** How do these phenology changes propagate into the seasonality of carbon, water and energy fluxes?
+
+## 30 November 2026
+
+The submission deadline is tomorrow, Dec 1. We anticipate finalizing the WIEMIP archive by the end of the week. Due to IPCC needs, we’re going to fast-track publication of the WIEMIP archive, aiming for February 2027. We’ll have a discussion on publication of the archive during the week of December 14th. Please fill out the poll in the email to indicate your availability if you’re interested in attending.
+
+### Upcoming meetings & info
+
+- Paper leads: As a reminder, model POCs are listed in a spreadsheet (link in the email). Please make sure to reach out to modelers if you’re using their data.
+- Rosie Fisher is writing a paper titled “The sensitivity of the Amazon the changing rainfall” - please reach out to her/add your name to the article plans if you’re interested in participating.
+- The WIE EGU session is here (link in the email); feel free to submit abstracts!
+- ICDC 12 is accepting abstracts until Dec 15th. More info in the email.
+
 ## 23 November 2026
 
 A reminder on data availability: WIEMIP data are available to anyone as long as they follow the guidelines for crediting/authoring the WIEMIP modelers. Let people know to reach out to me ([tom@sparkclimate.org](mailto:tom@sparkclimate.org)) for access and I’ll provide access keys and/or access to the shared analysis environment. Models are still uploading so we’re holding off on making the data totally public (aiming for spring 2027) until we’re sure there are no more revisions.
