@@ -48,13 +48,7 @@ DOCS_DIR = SITE_ROOT / "docs"
 
 # Sidebar order. Every entry is a `docs/<slug>.md`; `index` is the landing page.
 NAV = [
-    "overview",
     "quickstart",
-    "reading-data",
-    "factorials",
-    "examples",
-    "adding-a-model",
-    "caveats",
 ]
 
 PROJECT = "wiemip_registry"
