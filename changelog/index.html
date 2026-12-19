@@ -19,12 +19,13 @@
         <span class="docs-brand-mark">W</span>
         <span>
           <strong>WIEMIP data changelog</strong>
-          <small>Last updated 17 Dec 2026</small>
+          <small>Last updated 18 Dec 2026</small>
         </span>
       </a>
       <label class="docs-nav-close" for="docs-nav-toggle" aria-label="Close navigation">✕</label>
       <nav class="docs-nav" aria-label="Changelog">
         <ul class="docs-nav-pages">
+          <li><a href="#2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers">2026-12-18 — fixed-field CSV cache, ELM and BEPS soil layers</a></li>
           <li><a href="#2026-12-17-orchidee-weighted-by-the-global-land-fraction">2026-12-17 — ORCHIDEE weighted by the global land fraction</a></li>
           <li><a href="#2026-12-17-overshoot-fire-and-wetland-runs-flagged-provisional">2026-12-17 — overshoot fire and wetland runs flagged provisional</a></li>
           <li><a href="#2026-12-17-lpx-bern-land-fraction-on-its-per-land-variables">2026-12-17 — LPX-Bern land fraction on its per-land variables</a></li>
@@ -63,6 +64,29 @@
 <h1 id="wiemip-registry-changelog">WIEMIP registry changelog<a class="headerlink" href="#wiemip-registry-changelog" title="Permanent link">#</a></h1>
 <p>Changes to <code>wiemip_registry</code> that move numbers, the decisions behind them, and per-model notes.
 Newest first. </p>
+<hr />
+<h2 id="2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers">2026-12-18 — fixed-field CSV cache, ELM and BEPS soil layers<a class="headerlink" href="#2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Change</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—</td>
+<td><code>latitudinal_sum()</code> CSV cache: a fixed field (<code>sftlf</code>, <code>landCoverFrac</code>) gets its own CSV name. CLM reads both from the cVeg file, so once cVeg was cached, <code>sftlf</code> was served the cVeg series</td>
+<td>CLM stable bgc <code>sftlf</code> no longer returns 606.44 Pg C; it raises as it always did on a cold cache</td>
+</tr>
+<tr>
+<td>—</td>
+<td>ELM <code>SoilRH</code> and BEPS <code>soilTemp</code> added to <code>LAYERED_VARIABLES</code></td>
+<td>returned on the <code>soil</code> axis in m (ELM 15 levels to 35.18 m, BEPS 20 to 39.41 m); values unchanged, identical to <code>soilRh</code> and <code>soilT</code></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="2026-12-17-orchidee-weighted-by-the-global-land-fraction">2026-12-17 — ORCHIDEE weighted by the global land fraction<a class="headerlink" href="#2026-12-17-orchidee-weighted-by-the-global-land-fraction" title="Permanent link">#</a></h2>
 <table>
