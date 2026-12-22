@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WIEMIP · Data changelog</title>
-  <meta name="description" content="Changes to wiemip_registry that move numbers, and the decisions behind them.">
+  <meta name="description" content="Breaking changes to the WIEMIP data: area weights, land carbon definitions, baseline runs, units.">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -25,25 +25,8 @@
       <label class="docs-nav-close" for="docs-nav-toggle" aria-label="Close navigation">✕</label>
       <nav class="docs-nav" aria-label="Changelog">
         <ul class="docs-nav-pages">
-          <li><a href="#2026-12-22-lpjml6-weighted-by-terrestrial-area-including-lakes">2026-12-22 — LPJmL6 weighted by terrestrial area including lakes</a></li>
-          <li><a href="#2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers">2026-12-18 — fixed-field CSV cache, ELM and BEPS soil layers</a></li>
-          <li><a href="#2026-12-17-orchidee-weighted-by-the-global-land-fraction">2026-12-17 — ORCHIDEE weighted by the global land fraction</a></li>
-          <li><a href="#2026-12-17-overshoot-fire-and-wetland-runs-flagged-provisional">2026-12-17 — overshoot fire and wetland runs flagged provisional</a></li>
-          <li><a href="#2026-12-17-lpx-bern-land-fraction-on-its-per-land-variables">2026-12-17 — LPX-Bern land fraction on its per-land variables</a></li>
-          <li><a href="#2026-12-17-clm-fates-weighted-by-land-fraction">2026-12-17 — CLM-FATES weighted by land fraction</a></li>
-          <li><a href="#2026-12-16-beps-lwnet-positive-upward-burnt-area-monthly-total-clm-soilrh-per-m3">2026-12-16 — BEPS lwnet positive upward, burnt area monthly total, CLM soilRh per m3</a></li>
-          <li><a href="#2026-12-15-units-attribute-matches-the-returned-values">2026-12-15 — units attribute matches the returned values</a></li>
-          <li><a href="#2026-12-14-biomee-overshoot-futures-readable">2026-12-14 — BiomeE overshoot futures readable</a></li>
-          <li><a href="#2026-12-14-lpj-guess-nonitrogen-provisional">2026-12-14 — LPJ-GUESS noNitrogen provisional</a></li>
-          <li><a href="#2026-12-11-elm-burnt-area-confirmed">2026-12-11 — ELM burnt area confirmed</a></li>
-          <li><a href="#2026-12-10-baked-file-audit-decisions">2026-12-10 — baked-file audit decisions</a></li>
-          <li><a href="#2026-12-08-land-carbon-confirmations-beps-ch4-split">2026-12-08 — land carbon confirmations, BEPS CH₄ split</a></li>
-          <li><a href="#2026-12-07-audit-fixes">2026-12-07 — audit fixes</a></li>
-          <li><a href="#earlier-numeric-changes-since-2026-10-19">Earlier numeric changes (since 2026-10-19)</a></li>
-          <li><a href="#decisions">Decisions</a></li>
-          <li><a href="#decision-log-2026-10-21-2026-12-10">Decision log, 2026-10-21 → 2026-12-10</a></li>
-          <li><a href="#model-notes">Model notes</a></li>
-          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#december-2026">December 2026</a></li>
+          <li><a href="#november-2026">November 2026</a></li>
         </ul>
       </nav>
       <div class="docs-sidebar-links">
@@ -62,1125 +45,182 @@
       </div>
 
       <article class="doc">
-<h1 id="wiemip-registry-changelog">WIEMIP registry changelog<a class="headerlink" href="#wiemip-registry-changelog" title="Permanent link">#</a></h1>
-<p>Changes to <code>wiemip_registry</code> that move numbers, the decisions behind them, and per-model notes.
-Newest first. </p>
+<h1 id="wiemip-data-changelog">WIEMIP data changelog<a class="headerlink" href="#wiemip-data-changelog" title="Permanent link">#</a></h1>
+<p>Breaking changes to the WIEMIP data as <code>wiemip_registry</code> returns them: area weights, land carbon
+definitions, baseline runs, and units or variable definitions. Newest first. Single-variable fixes,
+provisional flags and label changes are in the git history, not here.</p>
 <hr />
-<h2 id="2026-12-22-lpjml6-weighted-by-terrestrial-area-including-lakes">2026-12-22 — LPJmL6 weighted by terrestrial area including lakes<a class="headerlink" href="#2026-12-22-lpjml6-weighted-by-terrestrial-area-including-lakes" title="Permanent link">#</a></h2>
+<h2 id="december-2026">December 2026<a class="headerlink" href="#december-2026" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Commit</th>
+<th>Date</th>
+<th>Model</th>
 <th>Change</th>
 <th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>—</td>
-<td>LPJmL6 weights: <code>land_area</code> (1850 slice, no lakes) → <code>terr_area.nc</code> (static, from the group 12-22), which their README integrates with</td>
-<td>area 132.04 → 134.53 Mkm2 (+1.9%), same 67,420 cells; stable bgc 1850: cVeg 800.2 → 812.5, cSoil 2,832.0 → 2,898.9, cLitter 373.8 → 382.8 Pg C, equal to the README; bands not yet recomputed</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers">2026-12-18 — fixed-field CSV cache, ELM and BEPS soil layers<a class="headerlink" href="#2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td><code>latitudinal_sum()</code> CSV cache: a fixed field (<code>sftlf</code>, <code>landCoverFrac</code>) gets its own CSV name. CLM reads both from the cVeg file, so once cVeg was cached, <code>sftlf</code> was served the cVeg series</td>
-<td>CLM stable bgc <code>sftlf</code> no longer returns 606.44 Pg C; it raises as it always did on a cold cache</td>
+<td>12-22</td>
+<td>LPJmL6</td>
+<td>Area weights: new <code>terr_area.nc</code> from the group (terrestrial area including lakes), replacing <code>land_area</code></td>
+<td>area 132.04 → 134.53 Mkm2 (+1.9%); 1pctCO2 stable bgc 1850: cVeg 800 → 813, cSoil 2,832 → 2,899, cLitter 374 → 383 Pg C</td>
 </tr>
 <tr>
-<td>—</td>
-<td>ELM <code>SoilRH</code> and BEPS <code>soilTemp</code> added to <code>LAYERED_VARIABLES</code></td>
-<td>returned on the <code>soil</code> axis in m (ELM 15 levels to 35.18 m, BEPS 20 to 39.41 m); values unchanged, identical to <code>soilRh</code> and <code>soilT</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-17-orchidee-weighted-by-the-global-land-fraction">2026-12-17 — ORCHIDEE weighted by the global land fraction<a class="headerlink" href="#2026-12-17-orchidee-weighted-by-the-global-land-fraction" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>ORCHIDEE weights: <code>Areas</code> × <code>CONTFRAC</code> north of 30.5°N and full cell area elsewhere → spherical cell area × <code>contfrac.nc</code> everywhere (from the group, uploaded 12-17 to <code>overshoot/output/ORCHIDEE-MICT-CALIPSO/</code>), both experiments. <code>sftlf</code> reads the same file. It comes from the overshoot forcing and excludes lakes; its cells are exactly the overshoot ones, while 1pctCO2 has 2,786 fewer, mostly coastal, and its old <code>CONTFRAC</code> counted lakes as land</td>
-<td>land carbon, first year: 1pct 2,696 → 2,544 Pg C, overshoot hist 2,967 → 2,619; 1pct bgc change +1,429 → +1,355; bands recomputed 12-17 (validation pin <code>3ef9d9c</code>)</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-17-overshoot-fire-and-wetland-runs-flagged-provisional">2026-12-17 — overshoot fire and wetland runs flagged provisional<a class="headerlink" href="#2026-12-17-overshoot-fire-and-wetland-runs-flagged-provisional" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>VISIT-UT <code>ch4</code>, <code>wetCH4</code>, <code>wetfrac</code> also flagged for ml_ctap and ctrl, all three GCMs. Only ml was re-uploaded (11-30); these two are still the July files on the larger wetland extent (1.86% against 1.33% in hist). The flags on every scenario now also hold under <code>factorial="baseline"</code>, which used to read the data (closes A7)</td>
-<td>2004–2023 wetCH4: ml_ctap 210, hist 155, ml 156 Tg/yr. <code>read()</code> raises <code>ProvisionalDataError</code></td>
+<td>12-17</td>
+<td>ORCHIDEE</td>
+<td>Area weights: new global land fraction file <code>contfrac.nc</code> from the group, both experiments; excludes lakes</td>
+<td>land carbon, first year: 1pctCO2 2,696 → 2,544 Pg C, overshoot hist 2,967 → 2,619</td>
 </tr>
 <tr>
-<td>—</td>
-<td>CLM-FATES fire variables flagged for overshoot ctrl: it burns ~2x hist from 1850. Open with the group</td>
-<td>1850–1869 fFire: ctrl 2.43, hist 1.67 Pg C/yr. <code>read()</code> raises <code>ProvisionalDataError</code></td>
+<td>12-17</td>
+<td>LPX-Bern</td>
+<td>Land fraction applied to the variables stored per m2 of land (<code>pr</code>, <code>mrsoLayer</code>, <code>tas</code>, <code>soilT</code>, <code>wtd</code>, <code>snowDepth</code>), both experiments</td>
+<td>1pctCO2 bgc, first year: global pr −6.8%, mrsoLayer −6.4%, mean tas 286.05 → 286.44 K</td>
 </tr>
 <tr>
-<td>—</td>
-<td>BEPS fire variables, <code>nbp</code> and <code>nbppft</code> flagged for every overshoot run: hist burns ~2x hist_ctrl and the futures, and nbp carries the difference. Open with the group</td>
-<td>2004–2023 fFire: hist 1.11, hist_ctrl 0.54 Pg C/yr. <code>read()</code> raises <code>ProvisionalDataError</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-17-lpx-bern-land-fraction-on-its-per-land-variables">2026-12-17 — LPX-Bern land fraction on its per-land variables<a class="headerlink" href="#2026-12-17-lpx-bern-land-fraction-on-its-per-land-variables" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>LPX-Bern <code>pr</code>, <code>mrsoLayer</code>, <code>tas</code>, <code>soilT</code>, <code>wtd</code>, <code>snowDepth</code> weighted by <code>gridcell_area.nc</code> × <code>gridcell_land_fraction.nc</code>, both experiments: the group's README (3.3) stores these per m2 of land. Every other variable is per m2 of grid cell and keeps the full cell area</td>
-<td>1pct bgc, first year: global sum pr −6.8%, mrsoLayer −6.4%; global mean tas 286.05 → 286.44 K, snowDepth 0.092 → 0.030 m; bands recomputed 12-17 (validation pin <code>3ef9d9c</code>)</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-17-clm-fates-weighted-by-land-fraction">2026-12-17 — CLM-FATES weighted by land fraction<a class="headerlink" href="#2026-12-17-clm-fates-weighted-by-land-fraction" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>CLM-FATES weights: full spherical cell area → <code>FATES_area.nc</code> × <code>FATES_landfrac.nc</code> (uploaded 12-17 to <code>1pctCO2/output/CLM-FATES/</code>), both experiments. The uploads are means over the land in the cell</td>
-<td>area under data 152.0 → 135.0 Mkm2; stable ctrl land carbon 2,863 → 2,559 Pg C, bgc change to year 140 +1,388 → +1,219; bands not yet recomputed</td>
+<td>12-17</td>
+<td>CLM-FATES</td>
+<td>Area weights: new <code>FATES_area.nc</code> × <code>FATES_landfrac.nc</code> from the group, replacing full cell area, both experiments</td>
+<td>area 152.0 → 135.0 Mkm2; 1pctCO2 stable ctrl land carbon 2,863 → 2,559 Pg C</td>
 </tr>
 <tr>
-<td>—</td>
-<td>CLM-FATES <code>fFireCveg</code> flagged provisional, both experiments: uploaded values are ~1e5 smaller than fFire, and × 86,400 they exceed it in 1pctCO2 (stable bgc 4.5 against 3.5 Pg C/yr). Open with the group</td>
-<td><code>read()</code> raises <code>ProvisionalDataError</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-16-beps-lwnet-positive-upward-burnt-area-monthly-total-clm-soilrh-per-m3">2026-12-16 — BEPS lwnet positive upward, burnt area monthly total, CLM soilRh per m3<a class="headerlink" href="#2026-12-16-beps-lwnet-positive-upward-burnt-area-monthly-total-clm-soilrh-per-m3" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>BEPS lwnet negated: positive upward, as every other model since 12-10</td>
-<td>stable bgc global mean −61 → +61 W m-2; bands not yet recomputed</td>
+<td>12-10</td>
+<td>ELM, CoLM</td>
+<td><code>lwnet</code> is now positive upward, as in CLM and CLM-FATES</td>
+<td>sign flip</td>
 </tr>
 <tr>
-<td>—</td>
-<td>BEPS burntArea, burntareaTotal × days in month (noleap), both experiments; the <code>WRONG_UNITS</code> flag of <code>80f59f7</code> is dropped: the BEPS model code confirms the upload is the monthly mean of the daily burnt %. Drop the scaling if BEPS re-uploads monthly totals</td>
-<td>1pctCO2 bgc baseline 0.08 → 2.53 Mkm2/yr, overshoot hist 0.16 → 4.75; bands not yet recomputed</td>
+<td>12-08</td>
+<td>BEPS</td>
+<td>CH₄ split redefined: <code>wetCH4</code> gains the positive part of <code>fch4soil</code>; <code>fch4soil</code> keeps only the negative part (uptake)</td>
+<td>UKESM cou baseline, first decade: wetCH4 13.1 → 69.7, fch4soil 49.5 → −7.1 Tg/yr; the sum is unchanged</td>
 </tr>
 <tr>
-<td>—</td>
-<td>CLM noNitrogen <code>cVeg</code>, <code>cSoil</code>, <code>cCwd</code> flagged provisional: the configuration is untuned (stable bgc cSoil 21,202 Pg C in 1850, <code>flat</code> 2,980)</td>
-<td><code>land_carbon_stock()</code> raises <code>ProvisionalDataError</code> for CLM noNitrogen</td>
+<td>12-08</td>
+<td>CoLM</td>
+<td>Land carbon adds <code>cProduct</code></td>
+<td>now cLitter + cVeg + cSoil + cProduct</td>
 </tr>
 <tr>
-<td>—</td>
-<td>CLM <code>soilRh</code> units label → kg C m-3 s-1, as <code>cPoolVr</code>: layers × thickness sum to 1.000× rh, the bare layer sum to 22×</td>
-<td>label only</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-15-units-attribute-matches-the-returned-values">2026-12-15 — units attribute matches the returned values<a class="headerlink" href="#2026-12-15-units-attribute-matches-the-returned-values" title="Permanent link">#</a></h2>
-<p>No value changes. The finalized-file bake will refuse a variable whose label is not the request's.</p>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>BVOC of BEPS, LPJ-EOSIM, CLM, CLM-FATES labelled <code>kg C m-2 s-1</code>, the basis <code>read()</code> already converts to</td>
-<td>label only</td>
+<td>12-07</td>
+<td>CLM</td>
+<td>Land carbon adds <code>cCwd</code></td>
+<td>now cVeg + cSoil + cCwd</td>
 </tr>
 <tr>
-<td>—</td>
-<td>LPJ-GUESS ch4, wetCH4 labelled <code>kg CH4 m-2 s-1</code></td>
-<td>label only</td>
+<td>12-07</td>
+<td>BiomeE</td>
+<td>Land carbon adds <code>cCwd</code></td>
+<td>now cLitter + cVeg + cSoil + cCwd</td>
 </tr>
 <tr>
-<td>—</td>
-<td>New adapter table <code>UNITS</code>, for uploads that declare no units or the wrong ones: lai (BiomeE, CARDAMOM-JPL, CLM, DVM-DOS-TEM, EDv3, TEM) and laipft (BiomeE, DVM-DOS-TEM, EDv3, LPJmL6) <code>1</code>; VISIT-UT cLeaf, cRoot, cWood <code>kg C m-2</code>, uploaded as a flux; CLM-FATES albedo <code>1</code>, uploaded as % over values of 0.26</td>
-<td>label only</td>
+<td>12-07</td>
+<td>ELM</td>
+<td>Land carbon redefined</td>
+<td>now cLitter + cVeg + cSoil + cCwd</td>
 </tr>
 <tr>
-<td>—</td>
-<td>JULES wetCH4 labelled <code>kg CH4 m-2 s-1</code>: 32 of the 48 1pctCO2 files declare no units, every other run's file declares these</td>
-<td>label only</td>
-</tr>
-<tr>
-<td>—</td>
-<td>LPJ-GUESS evapo, evapotranspft flagged <code>WRONG_UNITS</code>: kg m-2 s-1 where the request asks for W m-2</td>
-<td>not readable</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-14-biomee-overshoot-futures-readable">2026-12-14 — BiomeE overshoot futures readable<a class="headerlink" href="#2026-12-14-biomee-overshoot-futures-readable" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>BiomeE overshoot hist_ctrl time axis: stamped "days since 2024-01-01" like hist, shifted back 174 years</td>
-<td>2024-2203 → 1850-2029</td>
-</tr>
-<tr>
-<td>—</td>
-<td>BiomeE overshoot l, hl, hl_ctap, m and hist_ctrl no longer provisional (supersedes <code>5ba83da</code>): BiomeE re-uploaded all five runs on 2026-12-14</td>
-<td>readable; hist unchanged</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-14-lpj-guess-nonitrogen-provisional">2026-12-14 — LPJ-GUESS noNitrogen provisional<a class="headerlink" href="#2026-12-14-lpj-guess-nonitrogen-provisional" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>Provisional: LPJ-GUESS noNitrogen factorial, every variable and run</td>
-<td>not readable; baseline, noFire and noDynVeg unchanged</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-11-elm-burnt-area-confirmed">2026-12-11 — ELM burnt area confirmed<a class="headerlink" href="#2026-12-11-elm-burnt-area-confirmed" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>ELM burntArea and burntareaTotal no longer provisional: the ELM group confirmed the × 1800 (ELM's timestep is 30 min). Values are unchanged, the × 1800 was already applied on read</td>
-<td>1pctCO2 burntArea and burntareaTotal readable again; cells still reach 496% a month</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-10-baked-file-audit-decisions">2026-12-10 — baked-file audit decisions<a class="headerlink" href="#2026-12-10-baked-file-audit-decisions" title="Permanent link">#</a></h2>
-<p>Uncommitted on <code>main</code>. Decisions are Tom's, from <code>wiemip-validation/docs/baked-audit-2026-12-10.md</code>. Nothing recomputed yet.</p>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>—</td>
-<td>New adapter flag <code>WRONG_UNITS</code>: values not in the units the upload declares; <code>read()</code> refuses it like provisional data</td>
-<td>DLEM mrso (both experiments) no longer readable</td>
-</tr>
-<tr>
-<td>—</td>
-<td>DLEM evapo × 2.501e6: uploaded in kg m-2 s-1, returned in W m-2</td>
-<td>1pctCO2 stable bgc 1850 global mean 25.2 W m-2</td>
-</tr>
-<tr>
-<td>—</td>
-<td>LPJmL6 nVeg ÷ 1000: g N m-2 labelled kg, all six runs</td>
-<td>stable bgc 1850: 2,834 → 2.83 Pg N (cVeg 800 Pg C)</td>
-</tr>
-<tr>
-<td>—</td>
-<td>ELM and CoLM lwnet negated: positive upward, as CLM and CLM-FATES</td>
-<td>stable bgc 1850 global mean: ELM +75.7, CoLM +71.8 W m-2 (CLM +68.9)</td>
-</tr>
-<tr>
-<td>—</td>
-<td>LPJ-GUESS nbp × 1e4 on read until the group re-uploads; overshoot nbp stays provisional</td>
-<td>stable bgc 1850: 4.98 Pg C/yr, against npp − rh − fFire = 4.96</td>
-</tr>
-<tr>
-<td>—</td>
-<td>LPJ-GUESS lai × seconds in its noleap month, every 1pctCO2 run and overshoot ctrl: the group's converter divided LAI by month length. Overshoot hist already reads their corrected <code>_new</code> file; the future runs and every laipft file were right</td>
-<td>stable bgc 1850 global mean 6.6e-7 → 1.73 m2 m-2; overshoot ctrl 1850 1.66 (hist 1.67); every value back on <code>mlai.out</code>'s 0.001 grid</td>
-</tr>
-<tr>
-<td>—</td>
-<td>ORCHIDEE cSoilpft, rhpft in <code>PER_PFT_AREA</code> (per m2 of PFT)</td>
-<td>closure against cSoil and rh not yet read (Hellgate job 3965928); per-PFT weights now take a landCoverFrac on the variable's own timesteps (ORCHIDEE's is monthly)</td>
-</tr>
-<tr>
-<td>—</td>
-<td>Provisional: BiomeE fN2O (all gaseous N loss), LPJ-GUESS fNloss (NEE column) and fNup (4–6× the other models), both experiments; ELM and LPJmL6 1pctCO2 burntArea</td>
-<td>not readable</td>
-</tr>
-<tr>
-<td>—</td>
-<td>Provisional: CLM fNup, both experiments. The upload is <code>SMINN_TO_PLANT</code>, the soil mineral N offered to plants each timestep: nInorgSoil / fNup = 1800.0 s (the timestep) in every cell of hh_ukesm_bgc, about 7,700× net mineralisation. No scale recovers uptake</td>
-<td>not readable</td>
-</tr>
-<tr>
-<td>—</td>
-<td>Provisional: LPJmL6 cVegpft, cLeafpft, cRootpft, cWoodpft, nVegpft, npppft (per m2 of PFT on 46 PFTs; landCoverFrac has 14 classes, so <code>PER_PFT_AREA</code> cannot weight them); JULES 1pctCO2 qle (all 48 uploads are 458,507 bytes; the three read hold no finite value)</td>
-<td>not readable</td>
-</tr>
-<tr>
-<td>—</td>
-<td>New adapter switch <code>MASK_ZERO_WEIGHT_CELLS</code>, on for DLEM and CLM: <code>read()</code> masks the cells the model's weights exclude, where both upload 0 instead of a fill. Fixed fields (landCoverFrac, sftlf) are left alone</td>
-<td>stable bgc cVeg and gpp: global sums and means bit-identical; DLEM first-year NaN cells 0 → 2,308,860, CLM cVeg 0 → 455,892</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2026-12-08-land-carbon-confirmations-beps-ch4-split">2026-12-08 — land carbon confirmations, BEPS CH₄ split<a class="headerlink" href="#2026-12-08-land-carbon-confirmations-beps-ch4-split" title="Permanent link">#</a></h2>
-<p>On <code>main</code>. Validation bands and finalized BEPS methane not yet recomputed.</p>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>fcedb37</code></td>
-<td>BEPS CH₄ re-split: wetCH4 = wetCH4 + pos(fch4soil), fch4soil = neg(fch4soil)</td>
-<td>UKESM cou baseline, first decade: wetCH4 13.1 → 69.7, fch4soil 49.5 → −7.1 Tg/yr; wetCH4 + fch4soil unchanged</td>
-</tr>
-<tr>
-<td><code>fcedb37</code></td>
-<td>CLM land carbon: docstring notes why cCwd is included</td>
-<td>none (cCwd added in <code>ac8c4d4</code>)</td>
-</tr>
-<tr>
-<td><code>9484629</code></td>
-<td>CoLM land carbon adds cProduct (confirmed with Qian, 12-08)</td>
-<td>closure not yet recomputed</td>
-</tr>
-<tr>
-<td><code>9484629</code></td>
-<td>ELM land carbon (cLitter + cVeg + cSoil + cCwd) confirmed with Qing Zhu (12-06)</td>
-<td>none</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>BEPS figures: <code>figures/beps_ch4_split_2026-12-08/</code> (<code>plotting_scripts/plot_beps_ch4_split.py</code>); Hellgate run dir <code>wiemip_validation/code/beps_ch4_split_20261208/</code>.</li>
-<li>A negative BEPS wetCH4 stays in wetCH4 (unlike CLM). The <code>fch4tempwetEmp</code> option was not used: only 15 of 27 runs have it.</li>
-</ul>
-<hr />
-<h2 id="2026-12-07-audit-fixes">2026-12-07 — audit fixes<a class="headerlink" href="#2026-12-07-audit-fixes" title="Permanent link">#</a></h2>
-<p>All on <code>main</code>, deployed to the hub (the deploy clears the hub CSV cache).</p>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Change</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>fb965cb</code></td>
-<td>BiomeE land carbon: cOther dropped (already inside cVeg)</td>
-<td>closure +2.5% → −1.5%</td>
-</tr>
-<tr>
-<td><code>0880ea6</code></td>
-<td>ELM land carbon: cOther dropped again (already inside cVeg)</td>
-<td>closure back to −9.9%</td>
-</tr>
-<tr>
-<td><code>ac8c4d4</code></td>
-<td>Land carbon: CLM adds cCwd; BiomeE adds cCwd and cOther</td>
-<td>closure CLM −18.0% → −0.2%; BiomeE −10.0% → +2.5%</td>
-</tr>
-<tr>
-<td><code>5ba83da</code></td>
-<td>BiomeE overshoot futures (l, hl, hl_ctap, m) flagged provisional</td>
-<td><code>read()</code> raises <code>ProvisionalDataError</code>; hist still readable</td>
-</tr>
-<tr>
-<td><code>870025f</code></td>
-<td>CLM <code>burntareapeatTotal</code> returned in %</td>
-<td>×100, matches <code>burntArea</code></td>
-</tr>
-<tr>
-<td><code>5b521fb</code> / <code>1e19743</code></td>
-<td><code>sftlf</code> returned in % for CLASSIC, ELM, CLM, EDv3, JSBACH, JULES, ORCHIDEE</td>
+<td>12-07</td>
+<td>CLASSIC, ELM, CLM, EDv3, JSBACH, JULES, ORCHIDEE</td>
+<td><code>sftlf</code> returned in %</td>
 <td>×100</td>
 </tr>
 <tr>
-<td><code>5b521fb</code> / <code>1e19743</code></td>
-<td>CLM-FATES <code>firemortalityTotal</code> returned as 0–1 fraction</td>
-<td>÷100</td>
+<td>12-07</td>
+<td>CLASSIC, BEPS</td>
+<td><code>fFire</code> carbon basis set per experiment: CO2-C for CLASSIC and BEPS 1pctCO2, total C for BEPS overshoot</td>
+<td><code>fFire</code> unchanged; NEIVA fire gases (<code>fCH4Fire_neiva</code>, <code>fN2OFire_neiva</code>, <code>fCO2Fire_neiva</code>) +15 to +20% for CLASSIC 1pctCO2, −13 to −17% for BEPS overshoot</td>
 </tr>
 <tr>
-<td><code>5b521fb</code> / <code>1e19743</code></td>
-<td>CLM <code>cPoolVr</code> units label → kg C m-3 (values were already volumetric)</td>
-<td>label only</td>
+<td>12-02</td>
+<td>JSBACH</td>
+<td>Area weights: full cell area, no <code>sftlf</code></td>
+<td>per the group's README</td>
 </tr>
 <tr>
-<td><code>ddc7241</code></td>
-<td>CLM-FATES <code>cOther</code> read from the monthly upload, averaged to annual</td>
-<td>stale hand-made annual files deleted</td>
+<td>12-02</td>
+<td>CLM-FATES</td>
+<td>Land carbon redefined with 5 pools</td>
+<td>now cLitter + cVeg + cSoil + cCwd + cOther</td>
 </tr>
 <tr>
-<td><code>4320095</code></td>
-<td>fFire basis per model and experiment: CLASSIC 1pctCO2 = CO2-C; BEPS 1pctCO2 = CO2-C; BEPS overshoot = total C</td>
-<td>NEIVA gases, see below</td>
-</tr>
-<tr>
-<td><code>486dc3d</code></td>
-<td>ORCHIDEE unit conversion moved into <code>read()</code>; unknown flux units raise</td>
-<td>no current file affected</td>
-</tr>
-<tr>
-<td><code>956e66a</code></td>
-<td>ELM land carbon = cVeg + cSoil + cLitter + cCwd</td>
-<td>closure vs cumulative nbp −25% → −7.6% (−9.9% on the bands)</td>
-</tr>
-<tr>
-<td><code>f3962f9</code></td>
-<td>CoLM <code>burntArea</code> ÷12 (annual burned fraction → mean monthly fraction)</td>
-<td>was 6.0× ensemble median, now 0.5×</td>
-</tr>
-<tr>
-<td><code>68ce6b2</code></td>
-<td>Fire N₂O mass basis set by hand per adapter (<code>FIRE_N2O_UNITS</code>)</td>
-<td>LPJ-GUESS and BEPS own fire N₂O ×1.571 (were 36% low)</td>
-</tr>
-</tbody>
-</table>
-<h3 id="neiva-fire-gases-fch4fire_neiva-fn2ofire_neiva-fco2fire_neiva">NEIVA fire gases (fCH4Fire_neiva, fN2OFire_neiva, fCO2Fire_neiva)<a class="headerlink" href="#neiva-fire-gases-fch4fire_neiva-fn2ofire_neiva-fco2fire_neiva" title="Permanent link">#</a></h3>
-<p>The basis change scales all three gases by the NEIVA ratio CO2-C basis / total-C basis for each fire type. fFire itself is unchanged.</p>
-<table>
-<thead>
-<tr>
-<th>Fire type</th>
-<th>CH₄, CO₂ factor</th>
-<th>N₂O factor</th>
-<th>CLASSIC 1pctCO2 (× factor)</th>
-<th>BEPS overshoot (÷ factor)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>savanna</td>
-<td>1.152</td>
-<td>1.150</td>
-<td>+15%</td>
-<td>−13%</td>
-</tr>
-<tr>
-<td>boreal forest</td>
-<td>1.169</td>
-<td>1.169</td>
-<td>+17%</td>
-<td>−14%</td>
-</tr>
-<tr>
-<td>tropical forest</td>
-<td>1.158</td>
-<td>1.199</td>
-<td>+16% (N₂O +20%)</td>
-<td>−14% (N₂O −17%)</td>
-</tr>
-<tr>
-<td>temperate forest</td>
-<td>1.198</td>
-<td>1.199</td>
-<td>+20%</td>
-<td>−17%</td>
-</tr>
-<tr>
-<td>crop residue (CLASSIC only)</td>
-<td>1.153</td>
-<td>1.150</td>
-<td>+15%</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>BEPS 1pctCO2 is unchanged: it has been CO2-C since <code>8b7b953</code> (11-24).</li>
-<li>Peat (×1.39) does not apply to CLASSIC or BEPS: neither mapping has a peat PFT (BEPS uses the latitude method). Peat enters only for LPX-Bern, LPJ-GUESS and LPJmL6, through their peat PFTs; burnt-area peat (<code>burntareapeatTotal</code>) is not used.</li>
-<li>Tropical-forest N₂O borrows the temperate value in NEIVA, so its implied CO2-C share differs slightly from CH₄'s.</li>
-<li>CLASSIC 1pctCO2 (33 files) and BEPS overshoot (21 files) <code>_neiva</code> files were regenerated and uploaded today.</li>
-</ul>
-<h3 id="outside-the-registry">Outside the registry<a class="headerlink" href="#outside-the-registry" title="Permanent link">#</a></h3>
-<ul>
-<li>Deleted from the bucket (mirror copies moved aside): 11 CLASSIC <code>fN2OFire</code> finalized files in kg N₂O, and 202 <code>landCoverFrac</code> finalized files holding 0–1 under a <code>%</code> label.</li>
-<li>Moved aside to <code>stale_colm_burntarea_sftlf_percent_20261207/</code>: 2,395 bands/grid artifacts and 407 QA cache entries for CoLM <code>burntArea</code> and <code>sftlf</code>.</li>
-<li>Hellgate tmux <code>pin-1e19743</code>: canary job 3950300, canary commit, then <code>compute-artifacts</code> for the moved-aside rows. Log: <code>/mnt/beegfs/scratch/tc229954e/wiemip_validation/code/pin_1e19743_20261207/driver.log</code> (ends <code>DONE</code> or <code>STOP:</code>). <strong>Not confirmed finished</strong> (VPN was down).</li>
-</ul>
-<hr />
-<h2 id="earlier-numeric-changes-since-2026-10-19">Earlier numeric changes (since 2026-10-19)<a class="headerlink" href="#earlier-numeric-changes-since-2026-10-19" title="Permanent link">#</a></h2>
-<p>All recomputed in bands/grid (B1 freshness check, 2026-12-07). Finalized-file gaps were fixed by the deletions above.</p>
-<table>
-<thead>
-<tr>
-<th>Commit</th>
-<th>Date</th>
-<th>Change</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>24067e2</code></td>
-<td>12-04</td>
-<td>CLASSIC fN2OFire: accept the LaTeX unit string</td>
-</tr>
-<tr>
-<td><code>e787fb7</code></td>
 <td>12-01</td>
-<td>landCoverFrac → % (all models); JSBACH wetfrac → %; JULES per-year fluxes → per second in <code>read()</code>; CLASSIC fN2OFire returned as kg N (÷1.571)</td>
-</tr>
-<tr>
-<td><code>99000cd</code></td>
-<td>12-02</td>
-<td>JSBACH weights = full cell area, no sftlf (README); CLM-FATES land carbon → 5 pools</td>
-</tr>
-<tr>
-<td><code>49a3424</code></td>
-<td>11-23</td>
-<td>BVOCs (isopr, terp, acetone, methanol) → kg C for LPJ-EOSIM, CLM, CLM-FATES, BEPS</td>
-</tr>
-<tr>
-<td><code>65aef16</code></td>
-<td>11-23</td>
-<td>NEIVA fire gases as <code>read()</code> variables for every model with fFire</td>
-</tr>
-<tr>
-<td><code>d241e21</code></td>
-<td>11-19</td>
-<td>JSBACH wtd sign</td>
-</tr>
-<tr>
-<td><code>07155e9</code></td>
-<td>11-13</td>
-<td>CLASSIC per-PFT area weights</td>
-</tr>
-<tr>
-<td><code>ac2376e</code></td>
-<td>11-12</td>
-<td>BiomeE overshoot hist burntArea ÷12, cVegpft ×12</td>
-</tr>
-<tr>
-<td><code>2e2a54c</code></td>
-<td>11-12</td>
-<td>EDv3 overshoot hist/ctrl clipped from 1850</td>
-</tr>
-<tr>
-<td><code>657e861</code></td>
-<td>11-11</td>
-<td>CLM fdepth sign flip</td>
-</tr>
-<tr>
-<td><code>d19def4</code></td>
-<td>11-09</td>
-<td>burntArea ×100 for 12 models, ELM ×1800</td>
-</tr>
-<tr>
-<td><code>07ded22</code></td>
-<td>11-09</td>
-<td>LPJ-GUESS ch4/wetCH4 ×16/12 (uploaded as CH₄-C)</td>
-</tr>
-<tr>
-<td><code>69e40d7</code></td>
-<td>11-04</td>
-<td>BiomeE hist time axis</td>
-</tr>
-<tr>
-<td><code>e11b853</code></td>
-<td>10-29</td>
-<td>1pctCO2 clipped to 1850–2000 for EDv3, VISIT-UT, LPJmL6</td>
-</tr>
-<tr>
-<td><code>b0f6b18</code></td>
-<td>10-27</td>
-<td>VISIT-UT overshoot fFire ÷1000</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Decision</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A1 ORCHIDEE units only in <code>to_pgc</code></td>
-<td>Fixed (<code>486dc3d</code>)</td>
-</tr>
-<tr>
-<td>A2 fire N₂O N vs N₂O parsing</td>
-<td>Per-adapter <code>FIRE_N2O_UNITS</code>, set by hand, validated by Tom (<code>68ce6b2</code>)</td>
-</tr>
-<tr>
-<td>A3 fFire CO2-C vs total C</td>
-<td>Checked every upload; only BEPS 1pctCO2 and CLASSIC are CO2-C (<code>4320095</code>). The data-request JSONs (pushed to Airtable) are the source of truth. "Label copy" long_names are not an open question</td>
-</tr>
-<tr>
-<td>A7 VISIT-UT provisional skipped under <code>baseline</code></td>
-<td>Ignore</td>
-</tr>
-<tr>
-<td>C2 ch4/wetCH4 kg C vs kg CH₄</td>
-<td>JSON (kg CH₄) is ground truth. Each group's basis was checked exhaustively over email, with help from other WIEMIP members</td>
-</tr>
-<tr>
-<td>C3 fN2O redefinition</td>
-<td>Ignore</td>
-</tr>
-<tr>
-<td>C5 fFirepft frequency</td>
-<td>Only JULES uploaded annual; registry finds it, and JULES uses the latitude method anyway</td>
-</tr>
-<tr>
-<td>D1 ScenarioMIP file versions</td>
-<td>Fine; everything downstream is correct, provider versioning only</td>
-</tr>
-<tr>
-<td>E1 CLM-FATES land fraction</td>
-<td>Settled; group definition confirmed</td>
-</tr>
-<tr>
-<td>E6 ELM land carbon</td>
-<td>Add cCwd (<code>956e66a</code>); group emailed about cOther</td>
-</tr>
-<tr>
-<td>ORCHIDEE overshoot GPP 180 Pg C/yr in 2024 vs 103 in 1pctCO2 1850</td>
-<td>Fine; different spinup, and 1850 GPP shouldn't equal 2024 GPP</td>
-</tr>
-<tr>
-<td>NEIVA files for CLASSIC 1pctCO2 and BEPS overshoot</td>
-<td>Regenerate from the latest registry commit (done)</td>
-</tr>
-</tbody>
-</table>
-<h2 id="decision-log-2026-10-21-2026-12-10">Decision log, 2026-10-21 → 2026-12-10<a class="headerlink" href="#decision-log-2026-10-21-2026-12-10" title="Permanent link">#</a></h2>
-<p>From Tom's messages in past sessions. Newest first. Superseded decisions are marked.</p>
-<table>
-<thead>
-<tr>
-<th>Date</th>
-<th>Model / topic</th>
-<th>Decision</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>12-14</td>
-<td>LPJ-GUESS noNitrogen</td>
-<td>Provisional, every variable</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>Factorials vs baseline</td>
-<td>Every model's factorials accepted as uploaded, drift included: a model run without a process is hard to spin up. BEPS shows drift in some factorial piControls over 150 years (noFire +29, noFire_noPermafrost +75, noNitrogen +323, noNitrogen_noPermafrost +520 Pg C; baseline −2). Also accepted: ELM noFire starts at +66% land C (5,134 vs 3,086 Pg C) with +58 Pg C ctrl drift; LPJmL6 noNitrogen ctrl starts 29 Pg C below its bgc/cou</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>JSBACH factorials</td>
-<td>noFire/noNitrogen are fixed-veg runs against the pmf baseline: has to be this way with the new baseline (Becky handling it)</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>CLM factorials</td>
-<td>noFire/noNitrogen are <code>flat</code> runs against the <code>hh</code> baseline: fine, hh only affects wetland variables</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>CLM fNup</td>
-<td>Provisional: it is the mineral N pool per timestep, not uptake</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>LPJ-EOSIM noPermafrost wetfrac</td>
-<td>Over 100% where the water table is above the surface (no clamp without PERMAFROST); kept in the registry as uploaded</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>LPJmL6 per-PFT</td>
-<td>Provisional (per m2 of PFT, PFT axis does not match landCoverFrac)</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>JULES qle</td>
-<td>Provisional: 1pctCO2 uploads are empty</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>Ocean zeros</td>
-<td>DLEM and CLM zero-weight cells masked in read()</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>DLEM</td>
-<td>evapo converted kg m-2 s-1 → W m-2; mrso flagged <code>WRONG_UNITS</code> (new flag)</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>LPJmL6 nVeg</td>
-<td>÷ 1000, every run</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>lwnet</td>
-<td>Positive upward for every model: ELM and CoLM negated</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>LPJ-GUESS lai</td>
-<td>Data are good, the conversion was not: × seconds in month on read (1pctCO2, overshoot ctrl), not provisional</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>LPJ-GUESS</td>
-<td>nbp × 1e4 until the re-upload; fNloss and fNup provisional; per-PFT basis and nVegpft/nLitterpft/rhpft units left as uploaded (the group can't regenerate)</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>BiomeE fN2O</td>
-<td>Provisional: it is all gaseous N loss</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>LPJ-EOSIM fire</td>
-<td>firesizeTotal, firedurationTotal, firerosTotal (undeclared 1e20 fill) deleted from the bucket: 192 uploads, 151 finalized files</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>Burnt area over 100%</td>
-<td>ELM burntArea and burntareaTotal (up to 496% a month; ×1800 unconfirmed, asked Qing Zhu) and LPJmL6 burntArea (fraction of natural vegetation, reaches 2.0) provisional. CLASSIC burntareaPft left as uploaded</td>
-</tr>
-<tr>
-<td>12-11</td>
-<td>ELM burnt area</td>
-<td>× 1800 confirmed by the ELM group (30 min timestep); provisional flag dropped</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>TEM wetCH4</td>
-<td>Scenario files spanning 1850–2300 left as uploaded</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>BVOC</td>
-<td>read() returns kg C by design; source bases confirmed with the groups</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>fFire</td>
-<td>Means C for every model</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>Ignored</td>
-<td>CLASSIC nLitterpft and fNnitri, CLM fdepth sign, firenrTotal, EDv3 tas zeros, CLM-FATES tcan, unlabelled pool/pft levels, CLASSIC fFire CO2-vs-C, fire per-PFT closure, ELM N budget, LPJmL6 nInorgSoil, layer/pool closure, BEPS isopr, LPX-Bern fCH4Fire, JSBACH fN2O (no fertilizer)</td>
-</tr>
-<tr>
-<td>12-08</td>
-<td>BEPS CH₄</td>
-<td>wetCH4 = wetCH4 + pos(fch4soil), fch4soil = neg(fch4soil) (<code>fcedb37</code>); supersedes 11-22</td>
-</tr>
-<tr>
-<td>12-08</td>
-<td>CoLM land carbon</td>
-<td>cLitter + cVeg + cSoil + cProduct, confirmed with Qian (<code>9484629</code>)</td>
-</tr>
-<tr>
-<td>12-06</td>
-<td>ELM land carbon</td>
-<td>cLitter + cVeg + cSoil + cCwd, confirmed with Qing Zhu (<code>9484629</code>)</td>
-</tr>
-<tr>
-<td>12-04</td>
-<td>VISIT-UT wetCH4</td>
-<td>Provisional for VL, L, HL: those scenarios' history doesn't match the hist run</td>
-</tr>
-<tr>
-<td>12-02</td>
 <td>All</td>
-<td>Registry aggregation follows each model's README (<code>99000cd</code>): JSBACH full cell area, CLM-FATES 5 pools. READMEs on the bucket audited per model against uploaded validation data</td>
+<td><code>landCoverFrac</code> returned in %</td>
+<td>×100 where uploaded as a fraction</td>
+</tr>
+<tr>
+<td>12-01</td>
+<td>JSBACH, JULES, CLASSIC</td>
+<td>JSBACH <code>wetfrac</code> in %; JULES per-year fluxes returned per second; CLASSIC <code>fN2OFire</code> in kg N</td>
+<td>CLASSIC <code>fN2OFire</code> ÷1.571</td>
 </tr>
 <tr>
 <td>12-01</td>
 <td>JULES</td>
-<td>Old fire versions (e.g. Fire0304) deleted from bucket and registry; P0317 is the fire setting in both experiments. Overshoot keeps noFire + P0317; 1pctCO2 keeps all factorials except the old fire version (per Eleanor)</td>
-</tr>
-<tr>
-<td>12-01</td>
-<td>JSBACH CH₄</td>
-<td>ch4 includes uptake: wetCH4 = positive(ch4), fch4soil = negative(ch4); variables not cleanly defined</td>
-</tr>
-<tr>
-<td>12-01</td>
-<td>Units</td>
-<td>Ad-hoc molecular-weight conversions migrated to <code>periodictable</code> (<code>f3eea2d</code>)</td>
-</tr>
-<tr>
-<td>11-30</td>
-<td>VISIT-UT</td>
-<td>ch4, wetCH4, wetfrac provisional for every scenario except ml, ml-ctap, ctrl (≈40% step at the hist/scenario seam)</td>
-</tr>
-<tr>
-<td>11-22</td>
-<td>BEPS fch4soil</td>
-<td>Request defines it as soil uptake (negative); BEPS README calls it the upland part of the CH₄ flux. Asked the group whether to keep only negative values</td>
-</tr>
-<tr>
-<td>11-21</td>
-<td>BEPS</td>
-<td>README describes every variable per the request; passes QA</td>
-</tr>
-<tr>
-<td>11-20</td>
-<td>NEIVA</td>
-<td>fN2OFire_neiva / fCH4Fire_neiva added to the variable request ("computed by applying NEIVA emission factors in postprocessing")</td>
-</tr>
-<tr>
-<td>11-19</td>
-<td>JSBACH</td>
-<td>1pctCO2 baseline = dynVeg_wetlands_permafrost (group: it has all processes); previous baseline was fixed vegetation</td>
-</tr>
-<tr>
-<td>11-19</td>
-<td>LPJ-GUESS</td>
-<td>Overshoot hist GPP (held per-PFT fields) and mrsoLayer deleted from the bucket; follow up with GUESS and JULES</td>
-</tr>
-<tr>
-<td>11-18</td>
-<td>CARDAMOM-JPL</td>
-<td>Land carbon adds cSoilAbove1m</td>
-</tr>
-<tr>
-<td>11-18</td>
-<td>DVM-DOS-TEM</td>
-<td>Soil layers change thickness in time and space: never average or compare layers by index</td>
-</tr>
-<tr>
-<td>11-17</td>
-<td>ScenarioMIP</td>
-<td>Stabilization-pathway CO2 must be the MWE profile</td>
-</tr>
-<tr>
-<td>11-16</td>
-<td>Drivers</td>
-<td>CRU-JRA ends 2023; scenarios start 2024</td>
-</tr>
-<tr>
-<td>11-13</td>
-<td>JSBACH</td>
-<td>cSoilFrozen added to land carbon, only for runs that have it (baseline)</td>
-</tr>
-<tr>
-<td>11-12</td>
-<td>BiomeE</td>
-<td>Fix overshoot hist cVegpft (×12) and burntArea (÷12) in the registry; ask Paul to re-upload</td>
-</tr>
-<tr>
-<td>11-09</td>
-<td>CLASSIC / CLM</td>
-<td>CLASSIC burnt-area total mapped to burntArea. CLM burntAreaTotal provisional (CLM reports burntArea)</td>
-</tr>
-<tr>
-<td>11-09</td>
-<td>CLM</td>
-<td>noNitrogen N fluxes removed (provisional); noNitrogen fNleach deleted from bucket. Emailed CLM about large noFire/noNitrogen wetCH4</td>
-</tr>
-<tr>
-<td>11-04</td>
-<td>BiomeE</td>
-<td>Litter fluxes (fWoodLitter, fRootLitter, fVegLitter, fLeafLitter) provisional in both experiments. Time axis fixed in the registry</td>
-</tr>
-<tr>
-<td>11-04</td>
-<td>JSBACH</td>
-<td>N pools and fluxes provisional for the permafrost/wetland pair (not spun up)</td>
-</tr>
-<tr>
-<td>11-04</td>
-<td>ORCHIDEE</td>
-<td>Provisional (superseded 11-30)</td>
-</tr>
-<tr>
-<td>11-04</td>
-<td>Finalized files</td>
-<td>Built from the request's units/metadata, keeping the model's original attributes for provenance. Provisional data are still downloaded and plotted</td>
-</tr>
-<tr>
-<td>11-02</td>
-<td>ORCHIDEE</td>
-<td>Soil carbon from vertically resolved deepC (group: bulk cSoil is a legacy diagnostic); baseline = the deepsoc runs</td>
-</tr>
-<tr>
-<td>11-02</td>
-<td>burntArea</td>
-<td>Ignore peat; fraction→% (×100) in the adapters</td>
-</tr>
-<tr>
-<td>11-02</td>
-<td>QA</td>
-<td>1pctCO2 start-point check on land carbon stock, first year only</td>
-</tr>
-<tr>
-<td>10-30</td>
-<td>Data request</td>
-<td><code>cf_compliant_units</code> column added and checked with udunits; species removed from unit strings</td>
-</tr>
-<tr>
-<td>10-30</td>
-<td>JULES</td>
-<td>Overshoot baseline P0304 (superseded 12-01 by P0317)</td>
-</tr>
-<tr>
-<td>10-28</td>
-<td>LPX-Bern</td>
-<td>Re-uploaded fN2OFire; provisional flag dropped</td>
-</tr>
-<tr>
-<td>10-28</td>
-<td>JSBACH</td>
-<td>Low N₂O is fine: no N fertilizer</td>
-</tr>
-<tr>
-<td>10-27</td>
-<td>JSBACH, LPX-Bern</td>
-<td>fN2OFire provisional: total N species, not N₂O alone (LPX-Bern lifted 10-28)</td>
-</tr>
-<tr>
-<td>10-27</td>
-<td>LPJ-GUESS</td>
-<td>isopr mislabelled: ÷1e6 to kg, not provisional</td>
-</tr>
-<tr>
-<td>10-26</td>
-<td>ELM</td>
-<td>noFire factorial added</td>
-</tr>
-<tr>
-<td>10-21</td>
-<td>CLM-FATES</td>
-<td>cOther monthly vs annual pools: make annual means (superseded 12-07: read monthly, average in <code>read()</code>)</td>
-</tr>
-<tr>
-<td>10-21</td>
-<td>QA policy</td>
-<td>Never reject a run: flag provisional, contact the group, then they re-upload or the registry is fixed. All aggregations go through the registry</td>
+<td>Fire setting is P0317 in both experiments; old fire versions (e.g. Fire0304) deleted</td>
+<td>baseline run changed</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="model-notes">Model notes<a class="headerlink" href="#model-notes" title="Permanent link">#</a></h2>
-<p>Land carbon = the adapter's <code>land_carbon_variables()</code>. Closure = (Δstock − cumulative nbp) / cumulative nbp, 1pctCO2 stable/bgc baseline, registry <code>fb965cb</code> (bands at <code>1e19743</code> plus hub pool changes for the pools added since); a few % is method error (annual-mean stocks vs summed nbp).</p>
+<h2 id="november-2026">November 2026<a class="headerlink" href="#november-2026" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
+<th>Date</th>
 <th>Model</th>
-<th>Land carbon</th>
-<th>Closure</th>
-<th>Notes</th>
+<th>Change</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>BEPS</td>
-<td>cVeg + cSoil</td>
-<td>−4.5%</td>
-<td>cSoil includes litter, SOM, DOC (README), so cLitter is left out. fFire CO2-C in 1pctCO2, total C in overshoot. NEIVA by latitude (per-PFT slots vary by cell). Own fire N₂O is N mass. BVOCs provisional. fch4soil is the signed upland flux: positive part moved into wetCH4 (<code>fcedb37</code>)</td>
+<td>11-23</td>
+<td>LPJ-EOSIM, CLM, CLM-FATES, BEPS</td>
+<td>BVOCs (<code>isopr</code>, <code>terp</code>, <code>acetone</code>, <code>methanol</code>) returned in kg C</td>
+<td>unit basis changed</td>
 </tr>
 <tr>
-<td>BiomeE</td>
-<td>cLitter + cVeg + cSoil + cCwd</td>
-<td>−1.5%</td>
-<td>cCwd added 12-07 (<code>ac8c4d4</code>; was −10.0% with three pools). cOther is inside cVeg (cVeg − cLeaf − cWood − cRoot = cOther, 12-07), so not added (<code>fb965cb</code>). Fire is annual, spread evenly over months. Litter fluxes provisional. Overshoot futures provisional (<code>5ba83da</code>)</td>
-</tr>
-<tr>
-<td>CARDAMOM-JPL</td>
-<td>cVeg + cLitter + cCwd + cSoilAbove1m</td>
-<td>−7.5%</td>
-<td></td>
-</tr>
-<tr>
-<td>CLASSIC</td>
-<td>cLitter + cSoil + cVeg</td>
-<td>0.0%</td>
-<td>fFire is CO2-C and includes LUC fires. Per-PFT values are per PFT area. Own <code>fN2O</code> = nit + denit + fire summed across N and N₂O labels (ignored). QA: some outlier flags (alt, fndep) checked by eye; mrso large in some runs</td>
-</tr>
-<tr>
-<td>CLM</td>
-<td>cVeg + cSoil + cCwd</td>
-<td>−0.2%</td>
-<td>cCwd (232 Pg) added 12-07 (<code>ac8c4d4</code>; was −18.0% without it). cSoil includes litter. <code>cPoolVr</code> is kg C m-3. burntAreaTotal provisional (burntArea used). noNitrogen N fluxes removed. QA: fNup magnitudes odd, fFireLitter all zero, DOC flux negative</td>
-</tr>
-<tr>
-<td>CLM-FATES</td>
-<td>cLitter + cVeg + cSoil + cCwd + cOther</td>
-<td>+19.4%</td>
-<td>Group-confirmed. No landfrac uploaded; weighted by full cell area (~2–4% high), settled. Hist starts 1851 (1850 missing). firemortalityTotal uploaded in %</td>
-</tr>
-<tr>
-<td>CoLM</td>
-<td>cLitter + cVeg + cSoil + cProduct</td>
-<td>−5.6% (before cProduct)</td>
-<td>Confirmed with Qian (12-08). Fire module runs yearly: burntArea is the annual burned fraction (now ÷12), fFire all in December (monthly fire and NEIVA timing meaningless; annual is fine). Monthly stamps mid-month, correct</td>
-</tr>
-<tr>
-<td>DLEM</td>
-<td>cLitter + cVeg + cSoil</td>
-<td>−0.1%</td>
-<td>QA: small submission, all in bounds; some cProduct outputs, possibly a misconfiguration</td>
-</tr>
-<tr>
-<td>DVM-DOS-TEM</td>
-<td>cVeg + cSoil + cCwd</td>
-<td>—</td>
-<td>No nbp for the closure run; no fFire uploaded (fFireCveg only). Layer thickness varies in time and space: never compare layers by index</td>
-</tr>
-<tr>
-<td>EDv3</td>
-<td>cVeg + cSoil</td>
-<td>−1.1%</td>
-<td>1pctCO2 clipped to 1850–2000</td>
-</tr>
-<tr>
-<td>ELM</td>
-<td>cLitter + cVeg + cSoil + cCwd</td>
-<td>−9.9%</td>
-<td>Confirmed with Qing Zhu (12-06). cOther is inside cVeg (cVeg − cLeaf − cWood − cRoot = cOther, 12-07), so not added. nbp sits ~0.7 Pg C/yr below npp − rh − fFire from 1850 (unexplained; fNHarvest all zero). Fire excludes peat</td>
-</tr>
-<tr>
+<td>11-19</td>
 <td>JSBACH</td>
-<td>cLitter + cVeg + cSoil (+ cSoilFrozen in baseline)</td>
-<td>−0.4%</td>
-<td>Confirmed with Beiyao Xu (Aug 7). 1pctCO2 baseline = dynVeg_wetlands_permafrost since 11-19. Full cell area weights per README (sftlf NaN on 151 data cells). Per-PFT values per PFT area. Own fire N₂O is all fire N species, provisional. N pools/fluxes of the permafrost/wetland pair provisional. ch4 includes uptake</td>
+<td>1pctCO2 baseline is now <code>dynVeg_wetlands_permafrost</code>; it was the fixed-vegetation run</td>
+<td>baseline run changed</td>
 </tr>
 <tr>
-<td>JULES</td>
-<td>cVeg + cSoil</td>
-<td>+0.8%</td>
-<td>Fire setting P0317 is the baseline in both experiments; old fire versions deleted. Some runs report fluxes per year (converted in <code>read()</code>). BVOCs kg C (confirmed). fFirepft annual. NEIVA by latitude for every run. Per-PFT values per PFT area</td>
+<td>11-18</td>
+<td>CARDAMOM-JPL</td>
+<td>Land carbon adds <code>cSoilAbove1m</code></td>
+<td>now cVeg + cLitter + cCwd + cSoilAbove1m</td>
 </tr>
 <tr>
-<td>LPJ-EOSIM</td>
-<td>cLitter + cVeg + cSoil</td>
-<td>+0.1%</td>
-<td></td>
+<td>11-13</td>
+<td>CLASSIC</td>
+<td>Area weights for per-PFT variables</td>
+<td>per-PFT values are per m2 of PFT</td>
 </tr>
 <tr>
-<td>LPJ-GUESS</td>
-<td>cLitter + cSoil + cVeg</td>
-<td>—</td>
-<td>1pctCO2 stable/bgc nbp ≈ 0 (group re-uploading). isoprpft/terppft sum to 3–5× the grid-cell totals; group won't fix. isopr ÷1e6 (mislabelled). Overshoot nbp provisional (1e4 too small). ch4/wetCH4 uploaded as CH₄-C (×16/12). Own fire N₂O is N mass. Empty overshoot evapo/mrso/SoilT uploads deleted, re-upload requested (<code>wiemip-validation/tickets/12-…</code>). Non-standard file and field names handled in the adapter (<code>tickets/09-…</code>)</td>
+<td>11-13</td>
+<td>JSBACH</td>
+<td>Land carbon adds <code>cSoilFrozen</code>, for the runs that have it (baseline)</td>
+<td>now cLitter + cVeg + cSoil + cSoilFrozen</td>
 </tr>
 <tr>
-<td>LPJmL6</td>
-<td>cLitter + cVeg + cSoil</td>
-<td>−4.4%</td>
-<td>High burntArea is real. 1pctCO2 clipped to 1850–2000. Does not upload cCwd</td>
+<td>11-09</td>
+<td>BiomeE, CLM, CoLM, EDv3, ELM, JSBACH, JULES, LPJ-EOSIM, LPJ-GUESS, LPJmL6, LPX-Bern, VISIT-UT</td>
+<td><code>burntArea</code> returned in %; ELM also × 1800</td>
+<td>×100</td>
 </tr>
 <tr>
-<td>LPX-Bern</td>
-<td>cLitter + cVeg + cSoil</td>
-<td>0.0%</td>
-<td>Own fCH4Fire = 1.14e-3 × fFire everywhere (7.5× below NEIVA), ignored. Runs NEIVA via cVegpft (30 PFTs too large for pft_flux)</td>
-</tr>
-<tr>
+<td>11-02</td>
 <td>ORCHIDEE</td>
-<td>cVeg + cSoil + cLitter</td>
-<td>−3.0%</td>
-<td>Baseline = deepsoc runs (soil C from vertically resolved deepC, per group). Fluxes in g C and per day, converted in <code>read()</code>. Overshoot covers lat −59.5..89.5; its 2024 GPP differs from 1pctCO2 1850 (different spinup, fine)</td>
-</tr>
-<tr>
-<td>TEM</td>
-<td>cVeg + cSoil</td>
-<td>−0.3%</td>
-<td>Hist GPP has no interannual correlation with the ensemble at any lag. Group will not run new simulations</td>
-</tr>
-<tr>
-<td>VISIT-UT</td>
-<td>cLitter + cVeg + cSoil</td>
-<td>+0.7%</td>
-<td>Hist year labels look one year late (GPP matches CLM-FATES at lag +1); axis starts 1851.04 "years since AD 0". Group will not run new simulations. ch4, wetCH4, wetfrac provisional for every scenario except ml, ctrl included (≈40% step vs hist). Overshoot fFire ÷1000. 1pctCO2 clipped to 1850–2000</td>
+<td>Soil carbon comes from the vertically resolved <code>deepC</code>; baseline is now the deepsoc runs</td>
+<td>baseline run and land carbon changed</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">#</a></h2>
-<ul>
-<li>Land-carbon closure figure and CSV: <code>~/hg-figures/2026-12-07/out/nbp_vs_land_carbon_1pctCO2_stable_bgc_baseline.{png,csv}</code>; script and per-model series on Hellgate <code>/mnt/beegfs/scratch/tc229954e/wiemip_validation/code/nbp_vs_land_carbon_20261207/</code>.</li>
-<li>Section E checks: <code>/mnt/beegfs/scratch/tc229954e/wiemip_audit_echecks/{code,out}/</code>.</li>
-<li>CoLM probes: <code>/mnt/beegfs/scratch/tc229954e/wiemip_validation/adhoc/colm_audit_probe*.py</code>.</li>
-</ul>
       </article>
 
       <footer class="docs-foot">

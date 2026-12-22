@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Build /changelog from the registry's CHANGELOG.md, and stamp its last-updated date on
-the home-page card.
+Build /changelog from the registry's CHANGELOG.md, stamp its last-updated date on the
+home-page card, and list its newest rows in the hub notice (hub/motd.xml).
 
     uv run --with markdown python changelog/build_changelog.py <registry checkout>
 
 The source of truth is CHANGELOG.md in WIEMIP/wiemip-data-registry: edit it there,
-never here. The nightly api-docs.yml workflow runs this against registry main and
-commits changelog/index.html and index.html. The date is the last commit to
+never here. The api-docs.yml workflow runs this against registry main and commits
+changelog/index.html, index.html and hub/motd.xml. The date is the last commit to
 CHANGELOG.md, so a local run against a checkout with unpushed edits shows text and a
 date the site will not have.
 """
@@ -15,10 +15,12 @@ date the site will not have.
 from __future__ import annotations
 
 import datetime
+import hashlib
 import re
 import subprocess
 import sys
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 try:
     import markdown
@@ -34,6 +36,12 @@ OUT = CHANGELOG_DIR / "index.html"
 HOME_PAGE = CHANGELOG_DIR.parent / "index.html"
 # The card text between these markers on the home page is rewritten on every build.
 CARD_MARKERS = re.compile(r"(<!-- changelog-card -->).*?(<!-- /changelog-card -->)", re.S)
+
+# Hub notice: everything from MOTD_LABEL to the end of <summary> is rewritten; text typed
+# before it is kept. The banner shows plain text on one line, so items are cut short.
+MOTD = CHANGELOG_DIR.parent / "hub" / "motd.xml"
+MOTD_ITEMS = 10
+MOTD_LABEL = "Latest data changes:"
 
 SIDEBAR_LINKS = [
     ("Source (CHANGELOG.md)", "https://github.com/WIEMIP/wiemip-data-registry/blob/main/CHANGELOG.md"),
@@ -53,7 +61,7 @@ TEMPLATE = """<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WIEMIP · Data changelog</title>
-  <meta name="description" content="Changes to wiemip_registry that move numbers, and the decisions behind them.">
+  <meta name="description" content="Breaking changes to the WIEMIP data: area weights, land carbon definitions, baseline runs, units.">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -138,3 +146,27 @@ if __name__ == "__main__":
     card = f"Changelog of WIEMIP data, last updated {updated}"
     HOME_PAGE.write_text(CARD_MARKERS.sub(rf"\g<1>{card}\g<2>", home))
     print(f"{source} -> {OUT.relative_to(HOME_PAGE.parent)}: {len(md.toc_tokens)} entries, updated {updated}")
+
+    # Table rows are | MM-DD | Model | Change | Effect |, newest first.
+    rows = re.findall(r"^\| (\d\d-\d\d) \| (.+?) \| (.+?) \|", source.read_text(), re.M)[:MOTD_ITEMS]
+    if len(rows) < MOTD_ITEMS:
+        sys.exit(f"{source}: found {len(rows)} table rows, need {MOTD_ITEMS} for the hub notice.")
+    items = "; ".join(
+        f"({i}) {model}: {re.split(r' [(]|;', change)[0]} ({date})"
+        for i, (date, model, change) in enumerate(rows, 1)
+    ).replace("`", "")
+    latest = escape(f"{MOTD_LABEL} {items}. Full list: wiemip.github.io/changelog/")
+    motd = MOTD.read_text()
+    summary = re.search(r"<summary>(.*?)</summary>", motd, re.S)
+    # No <entry> means the notice is switched off: leave it off.
+    if summary and latest not in summary[1]:
+        note = summary[1].split(MOTD_LABEL)[0].strip()
+        text = f"{note} {latest}".strip()
+        today = datetime.datetime.now(datetime.timezone.utc)
+        # A new id, or people who dismissed the last notice never see this one.
+        new_id = f"wiemip-motd-{today:%Y-%m-%d}-{hashlib.sha1(text.encode()).hexdigest()[:6]}"
+        motd = motd.replace(summary[0], f"<summary>{text}</summary>")
+        motd = re.sub(r"<id>wiemip-motd-.*?</id>", f"<id>{new_id}</id>", motd)
+        motd = re.sub(r"<updated>.*?</updated>", f"<updated>{today:%Y-%m-%dT%H:%M:%SZ}</updated>", motd)
+        MOTD.write_text(motd)
+        print(f"{MOTD.relative_to(HOME_PAGE.parent)}: new notice {new_id}")
