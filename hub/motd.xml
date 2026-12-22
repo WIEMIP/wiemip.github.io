@@ -16,13 +16,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>WIEMIP hub notices</title>
   <id>https://wiemip.github.io/hub/motd.xml</id>
-  <updated>2026-12-22T19:32:43Z</updated>
+  <updated>2026-12-22T19:37:34Z</updated>
 
   <entry>
     <title>WIEMIP hub</title>
-    <id>wiemip-motd-2026-12-22-27fa90</id>
-    <updated>2026-12-22T19:32:43Z</updated>
-    <summary>Please re-run analyses that use the models and variables below. Latest data changes: (1) BiomeE: Land carbon drops cCwd (12-22); (2) LPJmL6: Area weights: new terr_area.nc from the group (12-22); (3) ORCHIDEE: Area weights: new global land fraction file contfrac.nc from the group, both experiments (12-17); (4) LPX-Bern: Land fraction applied to the variables stored per m2 of land (12-17); (5) CLM-FATES: Area weights: new FATES_area.nc × FATES_landfrac.nc from the group, replacing full cell area, both experiments (12-17); (6) ELM, CoLM: lwnet is now positive upward, as in CLM and CLM-FATES (12-10); (7) BEPS: CH₄ split redefined: wetCH4 gains the positive part of fch4soil (12-08); (8) CoLM: Land carbon adds cProduct (12-08); (9) CLM: Land carbon adds cCwd (12-07); (10) BiomeE: Land carbon adds cCwd (12-07). Full list: wiemip.github.io/changelog/</summary>
+    <id>wiemip-motd-2026-12-22-576528</id>
+    <updated>2026-12-22T19:37:34Z</updated>
+    <summary>Please re-run analyses that use the models and variables below. Latest data changes: (1) BiomeE: Land carbon drops cCwd (12-22); (2) LPJmL6: Area weights: new terr_area.nc from the group (12-22); (3) ORCHIDEE: Area weights: new global land fraction file contfrac.nc from the group, both experiments (12-17); (4) LPX-Bern: Land fraction applied to the variables stored per m2 of land (12-17); (5) CLM-FATES: Area weights: new FATES_area.nc × FATES_landfrac.nc from the group, replacing full cell area, both experiments (12-17); (6) ELM, CoLM: lwnet is now positive upward, as in CLM and CLM-FATES (12-10); (7) BEPS: CH₄ split redefined: wetCH4 gains the positive part of fch4soil (12-08); (8) CoLM: Land carbon adds cProduct (12-08); (9) CLM: Land carbon adds cCwd (12-07); (10) ELM: Land carbon redefined (12-07). Full list: wiemip.github.io/changelog/</summary>
     <link rel="alternate" href="https://wiemip.github.io/changelog/"/>
   </entry>
 </feed>
