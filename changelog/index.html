@@ -19,12 +19,13 @@
         <span class="docs-brand-mark">W</span>
         <span>
           <strong>WIEMIP data changelog</strong>
-          <small>Last updated 18 Dec 2026</small>
+          <small>Last updated 22 Dec 2026</small>
         </span>
       </a>
       <label class="docs-nav-close" for="docs-nav-toggle" aria-label="Close navigation">✕</label>
       <nav class="docs-nav" aria-label="Changelog">
         <ul class="docs-nav-pages">
+          <li><a href="#2026-12-22-lpjml6-weighted-by-terrestrial-area-including-lakes">2026-12-22 — LPJmL6 weighted by terrestrial area including lakes</a></li>
           <li><a href="#2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers">2026-12-18 — fixed-field CSV cache, ELM and BEPS soil layers</a></li>
           <li><a href="#2026-12-17-orchidee-weighted-by-the-global-land-fraction">2026-12-17 — ORCHIDEE weighted by the global land fraction</a></li>
           <li><a href="#2026-12-17-overshoot-fire-and-wetland-runs-flagged-provisional">2026-12-17 — overshoot fire and wetland runs flagged provisional</a></li>
@@ -64,6 +65,24 @@
 <h1 id="wiemip-registry-changelog">WIEMIP registry changelog<a class="headerlink" href="#wiemip-registry-changelog" title="Permanent link">#</a></h1>
 <p>Changes to <code>wiemip_registry</code> that move numbers, the decisions behind them, and per-model notes.
 Newest first. </p>
+<hr />
+<h2 id="2026-12-22-lpjml6-weighted-by-terrestrial-area-including-lakes">2026-12-22 — LPJmL6 weighted by terrestrial area including lakes<a class="headerlink" href="#2026-12-22-lpjml6-weighted-by-terrestrial-area-including-lakes" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Change</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—</td>
+<td>LPJmL6 weights: <code>land_area</code> (1850 slice, no lakes) → <code>terr_area.nc</code> (static, from the group 12-22), which their README integrates with</td>
+<td>area 132.04 → 134.53 Mkm2 (+1.9%), same 67,420 cells; stable bgc 1850: cVeg 800.2 → 812.5, cSoil 2,832.0 → 2,898.9, cLitter 373.8 → 382.8 Pg C, equal to the README; bands not yet recomputed</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers">2026-12-18 — fixed-field CSV cache, ELM and BEPS soil layers<a class="headerlink" href="#2026-12-18-fixed-field-csv-cache-elm-and-beps-soil-layers" title="Permanent link">#</a></h2>
 <table>
